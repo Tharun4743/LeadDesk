@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
-import { sendTestTelegramNotification } from "@/lib/telegram";
+import { notifyFollowUpDue } from "@/lib/telegram";
 
 export async function POST(request: Request) {
   const secret = process.env.CRON_SECRET;
@@ -23,9 +23,15 @@ export async function POST(request: Request) {
     `;
 
     let sent = 0;
-    for (const item of due as Array<{ id: string }>) {
-      const res = await sendTestTelegramNotification();
-      if (res.ok) {
+    for (const item of due as Array<{ id: string; entity_type: string; entity_id: string; remind_at: string }>) {
+      const ok = await notifyFollowUpDue({
+        leadId: item.entity_id,
+        leadNumber: `${item.entity_type.toUpperCase()}`,
+        customerName: "LeadDesk Reminder",
+        notes: `Scheduled reminder (${item.entity_type})`,
+        scheduledAt: item.remind_at,
+      });
+      if (ok) {
         await sql`
           UPDATE reminder_schedules
           SET status = 'sent', sent_at = NOW(), attempts = attempts + 1
@@ -35,7 +41,7 @@ export async function POST(request: Request) {
       } else {
         await sql`
           UPDATE reminder_schedules
-          SET status = 'failed', last_error = ${res.error || "Telegram failed"}, attempts = attempts + 1
+          SET status = 'failed', last_error = 'Telegram delivery failed', attempts = attempts + 1
           WHERE id = ${item.id}
         `;
       }

@@ -26,6 +26,19 @@ Centralized, ₹0-budget Lead Management & CRM system built with Next.js 16, Rea
 - `npm run build` — Production build + TypeScript check
 - `npm test` — Run Vitest unit & security tests
 
+## Design Note — Admin Authentication (deviation from spec, deliberate)
+The brief suggested "login with a password from an environment variable". This build instead stores admin credentials in the database as **bcrypt hashes** with DB-backed sessions, RBAC roles, password reset via email OTP, and audit logging. Reason: an env-var password cannot be rotated without redeploying, cannot support multiple staff accounts, and cannot be revoked per-user. The env var is still used for `ADMIN_SESSION_SECRET` (cookie signing). The test admin password is shared privately by email, never committed to the repo.
+
+## What I'd Improve With 2 More Days
+1. **Distributed rate limiting** — move the IP limiter to Upstash Redis so counters are shared across serverless instances (currently per-instance, documented in `src/lib/rateLimit.ts`).
+2. **E2E tests** — Playwright tests for the full enquiry → admin status-change → CSV export flow, plus a CI pipeline that runs `tsc`, `vitest`, and the build on every push.
+3. **Webhook dead-letter visibility** — an admin UI page listing `webhook_deliveries` rows with retry buttons and error messages (the outbox + retry sweep already exist in `src/lib/webhookOutbox.ts`).
+4. **Phone normalization** — store E.164 (`+919876543210`) so duplicate detection isn't defeated by formatting differences like `+91 98765 43210`.
+5. **Observability** — structured JSON logs and an alert when the daily cron returns non-200 or when `notification_logs` accumulates FAILED rows.
+
+## AI Assistance Disclosure
+Built with an AI coding assistant (Antigravity/Claude). AI-generated: boilerplate CRUD routes, SQL migrations, LaTeX-free docs scaffolding, and test skeletons. Written/reviewed and verified by hand: the security model (bcrypt + signed sessions + RBAC), the 24h duplicate rule in `src/lib/leadService.ts`, the rate limiter design, the webhook outbox with retry/backoff, and every claim in this README. All code was run locally (`npm run build`, `npm test`) before submission.
+
 ## Scaling Design (50,000 leads/day, 20 staff)
 At 50,000 leads/day (~0.6 req/s average, higher at peak), **Neon serverless connection limits and in-memory IP rate limiting** break first. In-memory rate limits reset across serverless instances, and unindexed `ILIKE '%q%'` searches degrade as `leads` grows past 1M rows.
 
