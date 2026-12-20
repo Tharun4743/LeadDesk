@@ -34,3 +34,12 @@ To scale:
 2. **Database & Search:** Use Neon's pooled connection string, add GIN trigram (`pg_trgm`) indexes for `customer_name`/`email`/`phone` search, and use keyset pagination instead of `OFFSET`.
 3. **Webhooks & Notifications:** Enqueue events in `notification_outbox` and process them via a dedicated worker/queue (e.g., Vercel Queues or QStash) with exponential backoff.
 4. **Observability:** Add structured JSON logging and alerts on 5xx spikes or dead-lettered webhooks.
+
+## What I Would Improve With 2 More Days
+1. Add full Playwright end-to-end browser tests covering the public enquiry form, `/track-enquiry` OTP flow, and `/admin` CRUD.
+2. Add a dedicated Kanban drag-and-drop UI for `/admin` Deals & Tasks alongside the existing APIs.
+3. Add a Redis-backed rate limiter (Upstash) and a dedicated dead-letter webhook retry UI.
+
+## AI-Assisted Development Disclosure
+- **Built with AI assistance:** Next.js App Router API routes, Neon PostgreSQL schema & migrations (`003`–`013`), Tailwind CSS UI pages (`/`, `/admin`, `/admin/login`, `/track-enquiry`, `/profile`), Brevo/Telegram integrations, and Vitest unit tests.
+- **Manually reviewed & verified:** Environment variable configuration (`.env.local`), Neon database provisioning, Telegram bot setup (`@LeadDesk_Connect_Bot`), and local/browser verification.
