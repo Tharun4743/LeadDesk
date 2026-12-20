@@ -1,0 +1,73 @@
+import { NextResponse } from "next/server";
+import { getSql } from "@/lib/neon";
+import { requireAuth } from "@/lib/adminGuard";
+import { hashPassword } from "@/lib/auth";
+import { USER_ROLES } from "@/lib/constants";
+
+export async function GET() {
+  const auth = await requireAuth(["super_admin", "admin", "sales_executive"]);
+  if (!auth.ok) return auth.response;
+
+  try {
+    const sql = getSql();
+    const users = await sql`
+      SELECT id, name, email, role, is_active, created_at
+      FROM users
+      ORDER BY created_at ASC
+    `;
+    return NextResponse.json({ ok: true, users });
+  } catch (err) {
+    console.error("[api/users] GET failed:", err);
+    return NextResponse.json({ ok: false, error: "Failed to load users" }, { status: 500 });
+  }
+}
+
+export async function POST(request: Request) {
+  const auth = await requireAuth(["super_admin", "admin"]);
+  if (!auth.ok) return auth.response;
+
+  let body: { name?: string; email?: string; password?: string; role?: string };
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ ok: false, error: "Invalid JSON body" }, { status: 400 });
+  }
+
+  const name = (body.name || "").trim();
+  const email = (body.email || "").trim().toLowerCase();
+  const password = body.password || "";
+  const role = body.role || "sales_executive";
+
+  if (name.length < 2 || !email.includes("@") || password.length < 8) {
+    return NextResponse.json(
+      { ok: false, error: "Valid name, email, and password (min 8 chars) required" },
+      { status: 400 }
+    );
+  }
+  if (!(USER_ROLES as readonly string[]).includes(role)) {
+    return NextResponse.json({ ok: false, error: "Invalid role" }, { status: 400 });
+  }
+  if (role === "super_admin" && auth.user.role !== "super_admin") {
+    return NextResponse.json(
+      { ok: false, error: "Only Super Admin can create another Super Admin" },
+      { status: 403 }
+    );
+  }
+
+  try {
+    const sql = getSql();
+    const passwordHash = await hashPassword(password);
+    const inserted = await sql`
+      INSERT INTO users (name, email, password_hash, role)
+      VALUES (${name}, ${email}, ${passwordHash}, ${role})
+      RETURNING id, name, email, role, is_active, created_at
+    `;
+    return NextResponse.json({ ok: true, user: inserted[0] }, { status: 201 });
+  } catch (err) {
+    console.error("[api/users] POST failed:", err);
+    return NextResponse.json(
+      { ok: false, error: "Failed to create user (email may already exist)" },
+      { status: 400 }
+    );
+  }
+}
