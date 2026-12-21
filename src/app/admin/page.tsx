@@ -560,16 +560,6 @@ export default function AdminDashboardPage() {
                 >
                   <Bell className="h-4 w-4" />
                 </button>
-                {me && (
-                  <button
-                    type="button"
-                    onClick={() => setTab("settings")}
-                    title={me.name}
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-[#6D28D9] text-xs font-bold text-white shadow-sm"
-                  >
-                    {(me.name || "U").slice(0, 2).toUpperCase()}
-                  </button>
-                )}
               </div>
             </div>
         {/* Authenticated Skeleton Loading for stats-dependent tabs */}
