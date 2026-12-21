@@ -323,26 +323,26 @@ export default function AdminDashboardPage() {
   }> = [
     {
       group: "Dashboard",
-      items: [{ id: "overview", label: "Overview", icon: <LayoutDashboard className="h-4 w-4 shrink-0" /> }],
+      items: [{ id: "overview", label: "Overview", icon: <LayoutDashboard className="h-4 w-4 shrink-0 text-indigo-500 dark:text-indigo-400" /> }],
     },
     {
       group: "Sales",
       items: [
-        { id: "leads", label: "All Leads", icon: <Users className="h-4 w-4 shrink-0" /> },
-        { id: "new", label: "New Leads", icon: <UserPlus className="h-4 w-4 shrink-0" /> },
+        { id: "leads", label: "All Leads", icon: <Users className="h-4 w-4 shrink-0 text-blue-500 dark:text-blue-400" /> },
+        { id: "new", label: "New Leads", icon: <UserPlus className="h-4 w-4 shrink-0 text-emerald-500 dark:text-emerald-400" /> },
       ],
     },
     {
       group: "Productivity",
       items: [
-        { id: "followups", label: "Follow-ups", icon: <CalendarClock className="h-4 w-4 shrink-0" /> },
-        { id: "calendar", label: "Calendar", icon: <Calendar className="h-4 w-4 shrink-0" /> },
-        { id: "notifications", label: "Notifications", icon: <Bell className="h-4 w-4 shrink-0" /> },
+        { id: "followups", label: "Follow-ups", icon: <CalendarClock className="h-4 w-4 shrink-0 text-amber-500 dark:text-amber-400" /> },
+        { id: "calendar", label: "Calendar", icon: <Calendar className="h-4 w-4 shrink-0 text-violet-500 dark:text-violet-400" /> },
+        { id: "notifications", label: "Notifications", icon: <Bell className="h-4 w-4 shrink-0 text-rose-500 dark:text-rose-400" /> },
       ],
     },
     {
       group: "Insights",
-      items: [{ id: "analytics", label: "Analytics", icon: <ChartNoAxesCombined className="h-4 w-4 shrink-0" /> }],
+      items: [{ id: "analytics", label: "Analytics", icon: <ChartNoAxesCombined className="h-4 w-4 shrink-0 text-cyan-500 dark:text-cyan-400" /> }],
     },
     {
       group: "Organization",
@@ -350,7 +350,7 @@ export default function AdminDashboardPage() {
         {
           id: "users",
           label: "Users & Roles",
-          icon: <ShieldCheck className="h-4 w-4 shrink-0" />,
+          icon: <ShieldCheck className="h-4 w-4 shrink-0 text-fuchsia-500 dark:text-fuchsia-400" />,
           roles: ["super_admin", "admin"],
         },
       ],
