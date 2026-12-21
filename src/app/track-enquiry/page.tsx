@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { AmbientBackground } from "@/components/AmbientBackground";
 import { LeadDeskLogo } from "@/components/LeadDeskLogo";
 import { ArrowLeft, CheckCircle2, Clock, KeyRound, Mail, Search } from "lucide-react";
 
@@ -105,39 +106,39 @@ export default function TrackEnquiryPage() {
   }
 
   return (
-    <div className="flex min-h-[100dvh] flex-col leaddesk-canvas text-zinc-900 dark:text-zinc-100 dark:text-zinc-100">
-      <header className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="flex w-full items-center justify-between px-6 py-4">
+    <AmbientBackground className="flex flex-col">
+      <header className="border-b border-[#E9E2F5] bg-white/80 backdrop-blur-md">
+        <div className="ld-page-container flex items-center justify-between py-4">
           <LeadDeskLogo />
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            className="ld-btn-secondary h-10 px-3.5 text-sm"
           >
-            <ArrowLeft className="h-4 w-4" /> Submit Enquiry
+            <ArrowLeft className="h-4 w-4 text-[#7C3AED]" /> Submit Enquiry
           </Link>
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-12">
-        <div className="mb-6 flex items-center gap-2 text-xs font-medium text-zinc-500">
-          <span className={`rounded-full px-2.5 py-0.5 ${step === "request" ? "bg-indigo-600 text-white" : "bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"}`}>
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
+        <div className="mb-6 flex items-center gap-2 text-xs font-medium text-[#6B6490]">
+          <span className={`rounded-full px-3 py-1 ${step === "request" ? "bg-[#7C3AED] text-white" : "bg-white/90 text-[#6B6490] border border-[#E9E2F5]"}`}>
             1. Verify
           </span>
           <span>→</span>
-          <span className={`rounded-full px-2.5 py-0.5 ${step === "verify" ? "bg-indigo-600 text-white" : "bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"}`}>
+          <span className={`rounded-full px-3 py-1 ${step === "verify" ? "bg-[#7C3AED] text-white" : "bg-white/90 text-[#6B6490] border border-[#E9E2F5]"}`}>
             2. OTP
           </span>
           <span>→</span>
-          <span className={`rounded-full px-2.5 py-0.5 ${step === "view" ? "bg-indigo-600 text-white" : "bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"}`}>
+          <span className={`rounded-full px-3 py-1 ${step === "view" ? "bg-[#7C3AED] text-white" : "bg-white/90 text-[#6B6490] border border-[#E9E2F5]"}`}>
             3. Status
           </span>
         </div>
         {step !== "view" && (
-          <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-            <h1 className="text-center text-xl font-bold">Track Your Enquiry</h1>
+          <div className="ld-card w-full max-w-md">
+            <h1 className="ld-section-title text-center">Track Your Enquiry</h1>
 
             {error && (
-              <div className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/50 dark:text-red-300">
+              <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
                 <div className="font-semibold">Unable to find your enquiry</div>
                 <p className="mt-0.5 text-xs">{error}</p>
                 <button
@@ -307,6 +308,6 @@ export default function TrackEnquiryPage() {
           </div>
         )}
       </main>
-    </div>
+    </AmbientBackground>
   );
 }

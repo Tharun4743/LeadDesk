@@ -22,7 +22,7 @@ type Mode = "login" | "signup" | "setup" | "forgot" | "verify-otp" | "reset";
 export default function AdminLoginPage() {
   const router = useRouter();
   const pathname = usePathname();
-  const isEmployeeLogin = pathname?.startsWith("/employee");
+  const isEmployeeLogin = true;
   const [mode, setMode] = useState<Mode>("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

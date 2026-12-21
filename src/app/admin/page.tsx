@@ -189,7 +189,7 @@ export default function AdminDashboardPage() {
   const loadStats = useCallback(async () => {
     const res = await fetch("/api/dashboard/stats");
     if (res.status === 401) {
-      router.push("/admin/login");
+      router.push("/login");
       return;
     }
     const data = await res.json();
@@ -210,7 +210,7 @@ export default function AdminDashboardPage() {
 
     const res = await fetch(`/api/leads?${params.toString()}`);
     if (res.status === 401) {
-      router.push("/admin/login");
+      router.push("/login");
       return;
     }
     const data = await res.json();
@@ -232,7 +232,7 @@ export default function AdminDashboardPage() {
     fetch("/api/auth/me")
       .then((r) => {
         if (r.status === 401) {
-          router.push("/admin/login");
+          router.push("/login");
           return null;
         }
         return r.json();
@@ -341,7 +341,7 @@ export default function AdminDashboardPage() {
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
-    router.push("/admin/login");
+    router.push("/login");
   }
 
   const navGroups: Array<{
@@ -529,11 +529,11 @@ export default function AdminDashboardPage() {
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6">
-          <div className="w-full">
+        <main className="flex-1 overflow-x-hidden overflow-y-auto">
+          <div className="ld-page-container py-6 sm:py-8">
             <div className="mb-6 hidden items-center justify-between gap-4 md:flex">
               <div className="relative w-full max-w-md">
-                <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#77758F]" />
+                <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-[#77758F]" />
                 <input
                   type="text"
                   value={q}
@@ -543,7 +543,7 @@ export default function AdminDashboardPage() {
                     if (tab !== "leads") setTab("leads");
                   }}
                   placeholder="Search leads, emails, or phone..."
-                  className="w-full rounded-xl border border-[#E8E3F5] bg-white py-2 pl-9 pr-4 text-sm text-[#171638] shadow-sm placeholder:text-[#77758F] focus:border-[#6D28D9] focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                  className="ld-input pl-10 pr-4 shadow-sm"
                 />
               </div>
               <div className="flex items-center gap-2">
@@ -593,7 +593,7 @@ export default function AdminDashboardPage() {
           <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-[#171638] dark:text-zinc-100">
+                <h1 className="ld-page-title">
                   Welcome back, {me?.name || "Team"}!
                 </h1>
                 <p className="text-sm text-[#77758F] dark:text-zinc-400">
@@ -641,7 +641,7 @@ export default function AdminDashboardPage() {
             <div className="grid gap-6 lg:grid-cols-2">
               <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
                 <div className="mb-4 flex items-center justify-between">
-                  <h2 className="font-semibold text-zinc-900 dark:text-zinc-100">Recent Leads</h2>
+                  <h2 className="ld-card-title">Recent Leads</h2>
                   <button
                     type="button"
                     onClick={() => setTab("leads")}
@@ -678,7 +678,7 @@ export default function AdminDashboardPage() {
 
               <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
                 <div className="mb-4 flex items-center justify-between">
-                  <h2 className="font-semibold text-zinc-900 dark:text-zinc-100">Service Demand</h2>
+                  <h2 className="ld-card-title">Service Demand</h2>
                   <button
                     type="button"
                     onClick={() => setTab("analytics")}
@@ -705,7 +705,7 @@ export default function AdminDashboardPage() {
 
             <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
               <div className="mb-3 flex items-center justify-between">
-                <h2 className="font-semibold text-zinc-900 dark:text-zinc-100">Upcoming Follow-ups</h2>
+                <h2 className="ld-card-title">Upcoming Follow-ups</h2>
                 <button
                   type="button"
                   onClick={() => setTab("calendar")}
@@ -738,7 +738,7 @@ export default function AdminDashboardPage() {
         {(tab === "leads" || tab === "new") && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h1 className="flex items-center gap-2.5 text-2xl font-bold">
+              <h1 className="ld-page-title flex items-center gap-2.5">
                 {tab === "new" ? (
                   <UserPlus className="h-6 w-6 text-emerald-500 dark:text-emerald-400" />
                 ) : (
@@ -904,7 +904,7 @@ export default function AdminDashboardPage() {
         {(tab === "followups" || tab === "calendar") && stats && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h1 className="flex items-center gap-2.5 text-2xl font-bold">
+              <h1 className="ld-page-title flex items-center gap-2.5">
                 {tab === "calendar" ? (
                   <Calendar className="h-6 w-6 text-violet-500 dark:text-violet-400" />
                 ) : (
@@ -974,7 +974,7 @@ export default function AdminDashboardPage() {
         {/* Analytics */}
         {tab === "analytics" && stats && (
           <div className="space-y-6">
-            <h1 className="flex items-center gap-2.5 text-2xl font-bold">
+            <h1 className="ld-page-title flex items-center gap-2.5">
               <ChartNoAxesCombined className="h-6 w-6 text-cyan-500 dark:text-cyan-400" />
               Analytics &amp; Reports
             </h1>
@@ -1004,7 +1004,7 @@ export default function AdminDashboardPage() {
             </div>
             <div className="grid gap-6 md:grid-cols-2">
               <div className="rounded-xl border border-zinc-200 border-t-2 border-t-indigo-500 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-                <h2 className="mb-4 font-semibold text-indigo-600 dark:text-indigo-400">Leads by Status</h2>
+                <h2 className="ld-card-title mb-4 text-indigo-600">Leads by Status</h2>
                 <div className="space-y-3">
                   {stats.charts.byStatus.map((row) => {
                     const max = Math.max(1, ...stats.charts.byStatus.map((r) => Number(r.count)));
@@ -1024,7 +1024,7 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
               <div className="rounded-xl border border-zinc-200 border-t-2 border-t-emerald-500 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-                <h2 className="mb-4 font-semibold text-emerald-600 dark:text-emerald-400">Service Demand</h2>
+                <h2 className="ld-card-title mb-4 text-emerald-600">Service Demand</h2>
                 <div className="space-y-3">
                   {stats.charts.serviceDistribution.map((row) => {
                     const max = Math.max(1, ...stats.charts.serviceDistribution.map((r) => Number(r.count)));
@@ -1044,7 +1044,7 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
               <div className="rounded-xl border border-zinc-200 border-t-2 border-t-amber-500 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-                <h2 className="mb-4 font-semibold text-amber-600 dark:text-amber-400">Enquiry Sources</h2>
+                <h2 className="ld-card-title mb-4 text-amber-600">Enquiry Sources</h2>
                 <div className="space-y-3">
                   {stats.charts.sourceDistribution.map((row) => {
                     const max = Math.max(1, ...stats.charts.sourceDistribution.map((r) => Number(r.count)));
@@ -1064,7 +1064,7 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
               <div className="rounded-xl border border-zinc-200 border-t-2 border-t-cyan-500 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-                <h2 className="mb-4 font-semibold text-cyan-600 dark:text-cyan-400">Last 30 Days Trend</h2>
+                <h2 className="ld-card-title mb-4 text-cyan-600">Last 30 Days Trend</h2>
                 <div className="flex h-40 items-end gap-3 pt-4">
                   {stats.charts.dailyTrends.map((row) => {
                     const max = Math.max(1, ...stats.charts.dailyTrends.map((r) => Number(r.count)));
@@ -1092,7 +1092,7 @@ export default function AdminDashboardPage() {
         {tab === "notifications" && stats && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h1 className="flex items-center gap-2.5 text-2xl font-bold">
+              <h1 className="ld-page-title flex items-center gap-2.5">
                 <Bell className="h-6 w-6 text-rose-500 dark:text-rose-400" />
                 Notification Center
               </h1>
@@ -1163,7 +1163,7 @@ export default function AdminDashboardPage() {
         {/* Settings */}
         {tab === "settings" && (
           <div className="space-y-6">
-            <h1 className="flex items-center gap-2.5 text-2xl font-bold">
+            <h1 className="ld-page-title flex items-center gap-2.5">
               <Settings className="h-6 w-6 text-slate-500 dark:text-slate-400" />
               Settings
             </h1>
@@ -1174,7 +1174,7 @@ export default function AdminDashboardPage() {
         {/* Users & Roles */}
         {tab === "users" && (
           <div className="space-y-6">
-            <h1 className="flex items-center gap-2.5 text-2xl font-bold">
+            <h1 className="ld-page-title flex items-center gap-2.5">
               <ShieldCheck className="h-6 w-6 text-fuchsia-500 dark:text-fuchsia-400" />
               Users &amp; Roles
             </h1>
