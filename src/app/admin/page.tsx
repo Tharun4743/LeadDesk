@@ -883,6 +883,30 @@ export default function AdminDashboardPage() {
               <ChartNoAxesCombined className="h-6 w-6 text-cyan-500 dark:text-cyan-400" />
               Analytics &amp; Reports
             </h1>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-indigo-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Total Leads</div>
+                <div className="mt-1 text-2xl font-bold text-indigo-600 dark:text-indigo-400">{stats.summary.total}</div>
+              </div>
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-violet-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Qualification Rate</div>
+                <div className="mt-1 text-2xl font-bold text-violet-600 dark:text-violet-400">
+                  {stats.summary.total > 0 ? Math.round((stats.summary.qualified / stats.summary.total) * 100) : 0}%
+                </div>
+              </div>
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-emerald-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Top Service</div>
+                <div className="mt-1 truncate text-lg font-bold text-emerald-600 dark:text-emerald-400">
+                  {stats.charts.serviceDistribution[0]?.service || "—"}
+                </div>
+              </div>
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-amber-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Top Source</div>
+                <div className="mt-1 truncate text-lg font-bold text-amber-600 dark:text-amber-400">
+                  {stats.charts.sourceDistribution[0]?.source || "—"}
+                </div>
+              </div>
+            </div>
             <div className="grid gap-6 md:grid-cols-2">
               <div className="rounded-xl border border-zinc-200 border-t-2 border-t-indigo-500 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
                 <h2 className="mb-4 font-semibold text-indigo-600 dark:text-indigo-400">Leads by Status</h2>
