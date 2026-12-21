@@ -4,6 +4,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LeadDeskLogo } from "@/components/LeadDeskLogo";
+import { ProfileSettingsPanel } from "@/components/ProfileSettingsPanel";
 import {
   LayoutDashboard,
   Users,
@@ -981,21 +982,12 @@ export default function AdminDashboardPage() {
 
         {/* Settings */}
         {tab === "settings" && (
-          <div className="space-y-4">
+          <div className="space-y-6">
             <h1 className="flex items-center gap-2.5 text-2xl font-bold">
               <Settings className="h-6 w-6 text-slate-500 dark:text-slate-400" />
               Settings
             </h1>
-            <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-              <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                Signed-in Account
-              </h2>
-              <div className="mt-3 space-y-1 text-sm text-zinc-600 dark:text-zinc-400">
-                <p><span className="font-medium text-zinc-900 dark:text-zinc-100">Name:</span> {me.name}</p>
-                <p><span className="font-medium text-zinc-900 dark:text-zinc-100">Email:</span> {me.email}</p>
-                <p><span className="font-medium text-zinc-900 dark:text-zinc-100">Role:</span> <span className="font-mono uppercase">{me.role}</span></p>
-              </div>
-            </div>
+            <ProfileSettingsPanel />
           </div>
         )}
 
