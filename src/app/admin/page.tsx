@@ -519,24 +519,27 @@ export default function AdminDashboardPage() {
         )}
         {tab === "overview" && stats && (
           <div className="space-y-6">
-            <h1 className="text-2xl font-bold">Dashboard Overview</h1>
+            <h1 className="flex items-center gap-2.5 text-2xl font-bold">
+              <LayoutDashboard className="h-6 w-6 text-indigo-500 dark:text-indigo-400" />
+              Dashboard Overview
+            </h1>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
-                { label: "Total Leads", value: stats.summary.total },
-                { label: "New Leads", value: stats.summary.new },
-                { label: "Contacted", value: stats.summary.contacted },
-                { label: "Qualified", value: stats.summary.qualified },
-                { label: "Proposals Sent", value: stats.summary.proposalSent },
-                { label: "Converted", value: stats.summary.converted },
-                { label: "Lost", value: stats.summary.lost },
-                { label: "Conversion Rate", value: `${stats.summary.conversionRate}%` },
+                { label: "Total Leads", value: stats.summary.total, border: "border-t-2 border-t-indigo-500", text: "text-indigo-600 dark:text-indigo-400" },
+                { label: "New Leads", value: stats.summary.new, border: "border-t-2 border-t-emerald-500", text: "text-emerald-600 dark:text-emerald-400" },
+                { label: "Contacted", value: stats.summary.contacted, border: "border-t-2 border-t-sky-500", text: "text-sky-600 dark:text-sky-400" },
+                { label: "Qualified", value: stats.summary.qualified, border: "border-t-2 border-t-violet-500", text: "text-violet-600 dark:text-violet-400" },
+                { label: "Proposals Sent", value: stats.summary.proposalSent, border: "border-t-2 border-t-amber-500", text: "text-amber-600 dark:text-amber-400" },
+                { label: "Converted", value: stats.summary.converted, border: "border-t-2 border-t-green-500", text: "text-green-600 dark:text-green-400" },
+                { label: "Lost", value: stats.summary.lost, border: "border-t-2 border-t-rose-500", text: "text-rose-600 dark:text-rose-400" },
+                { label: "Conversion Rate", value: `${stats.summary.conversionRate}%`, border: "border-t-2 border-t-cyan-500", text: "text-cyan-600 dark:text-cyan-400" },
               ].map((card) => (
                 <div
                   key={card.label}
-                  className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900"
+                  className={`rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900 ${card.border}`}
                 >
                   <div className="text-xs font-medium uppercase text-zinc-500">{card.label}</div>
-                  <div className="mt-2 text-2xl font-bold">{card.value}</div>
+                  <div className={`mt-2 text-2xl font-bold ${card.text}`}>{card.value}</div>
                 </div>
               ))}
             </div>
@@ -547,7 +550,12 @@ export default function AdminDashboardPage() {
         {(tab === "leads" || tab === "new") && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h1 className="text-2xl font-bold">
+              <h1 className="flex items-center gap-2.5 text-2xl font-bold">
+                {tab === "new" ? (
+                  <UserPlus className="h-6 w-6 text-emerald-500 dark:text-emerald-400" />
+                ) : (
+                  <Users className="h-6 w-6 text-blue-500 dark:text-blue-400" />
+                )}
                 {tab === "new" ? "New Leads" : "All Leads"}
               </h1>
               <div className="flex flex-wrap gap-2">
