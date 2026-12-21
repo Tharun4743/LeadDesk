@@ -413,7 +413,7 @@ export default function AdminDashboardPage() {
     <div className="flex min-h-screen leaddesk-canvas text-zinc-900 dark:text-zinc-100 dark:text-zinc-100">
       {/* Sidebar */}
       <aside
-        className={`hidden flex-col border-r border-zinc-200 bg-white p-3 transition-all md:flex dark:border-zinc-800 dark:bg-zinc-900 ${
+        className={`hidden flex-col border-r border-[#2A2550] bg-gradient-to-b from-[#17152F] to-[#1E1642] p-3 text-white transition-all md:flex ${
           sidebarCollapsed ? "w-16" : "w-64"
         }`}
       >
@@ -454,11 +454,11 @@ export default function AdminDashboardPage() {
                       setTab(item.id);
                       setPage(1);
                     }}
-                    className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                    className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition ${
                       tab === item.id
-                        ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
-                        : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
-                    }`}
+                        ? "bg-[#382274] text-white shadow-sm"
+                        : "text-[#A5A1C2] hover:bg-white/5 hover:text-white"
+                    } ${sidebarCollapsed ? "justify-center" : ""}`}
                   >
                     {item.icon}
                     {!sidebarCollapsed && <span>{item.label}</span>}
@@ -541,6 +541,46 @@ export default function AdminDashboardPage() {
 
         <main className="flex-1 overflow-y-auto p-4 sm:p-6">
           <div className="w-full">
+            <div className="mb-6 hidden items-center justify-between gap-4 md:flex">
+              <div className="relative w-full max-w-md">
+                <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#77758F]" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    if (tab !== "leads") setTab("leads");
+                  }}
+                  placeholder="Search leads, emails, or phone..."
+                  className="w-full rounded-xl border border-[#E8E3F5] bg-white py-2 pl-9 pr-4 text-sm text-[#171638] shadow-sm placeholder:text-[#77758F] focus:border-[#6D28D9] focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                />
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setTab("notifications")}
+                  aria-label="Notifications"
+                  title="Notifications"
+                  className={`rounded-xl border border-[#E8E3F5] bg-white p-2 shadow-sm transition dark:border-zinc-800 dark:bg-zinc-900 ${
+                    tab === "notifications"
+                      ? "text-[#6D28D9] dark:text-violet-400"
+                      : "text-[#77758F] hover:text-[#171638] dark:text-zinc-300"
+                  }`}
+                >
+                  <Bell className="h-4 w-4" />
+                </button>
+                {me && (
+                  <button
+                    type="button"
+                    onClick={() => setTab("settings")}
+                    title={me.name}
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-[#6D28D9] text-xs font-bold text-white shadow-sm"
+                  >
+                    {(me.name || "U").slice(0, 2).toUpperCase()}
+                  </button>
+                )}
+              </div>
+            </div>
         {/* Authenticated Skeleton Loading for stats-dependent tabs */}
         {!stats && (tab === "overview" || tab === "followups" || tab === "calendar" || tab === "analytics" || tab === "notifications") && (
           <div className="space-y-6 animate-pulse">
@@ -560,20 +600,31 @@ export default function AdminDashboardPage() {
         )}
         {tab === "overview" && stats && (
           <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <h1 className="flex items-center gap-2.5 text-2xl font-bold">
-                <LayoutDashboard className="h-6 w-6 text-indigo-500 dark:text-indigo-400" />
-                Dashboard Overview
-              </h1>
-              <button
-                type="button"
-                onClick={() => setTab("notifications")}
-                aria-label="Notifications"
-                title="Notifications"
-                className="hidden lg:inline-flex rounded-lg border border-zinc-200 bg-white p-2 text-zinc-600 shadow-sm transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
-              >
-                <Bell className="h-4 w-4" />
-              </button>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h1 className="text-2xl font-bold tracking-tight text-[#171638] dark:text-zinc-100">
+                  Welcome back, {me?.name || "Team"}!
+                </h1>
+                <p className="text-sm text-[#77758F] dark:text-zinc-400">
+                  Here&apos;s what&apos;s happening with your leads today.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setTab("leads")}
+                  className="rounded-xl border border-[#E8E3F5] bg-white px-3 py-1.5 text-xs font-semibold text-[#171638] shadow-sm hover:bg-[#F3F0FF] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                >
+                  View Leads
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTab("analytics")}
+                  className="rounded-xl bg-[#6D28D9] px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-[#5B21B6]"
+                >
+                  View Reports
+                </button>
+              </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
