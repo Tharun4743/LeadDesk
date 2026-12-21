@@ -207,8 +207,8 @@ export default function AdminLoginPage() {
       : "Reset Password";
 
   return (
-    <div className="flex min-h-[100dvh] items-center justify-center bg-gradient-to-b from-zinc-50 to-zinc-100 px-4 py-8 dark:from-zinc-950 dark:to-zinc-900">
-      <div className="w-full max-w-md rounded-2xl border border-zinc-200/80 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="leaddesk-canvas flex min-h-[100dvh] items-center justify-center px-4 py-8 text-[#171638] dark:text-zinc-100">
+      <div className="w-full max-w-md rounded-2xl border border-[#E8E3F5] bg-white p-8 shadow-[0_10px_40px_-15px_rgba(109,40,217,0.14)] dark:border-zinc-800 dark:bg-zinc-900">
         <div className="mb-6 flex flex-col items-center text-center">
           <div className="mb-3">
             <LeadDeskLogo />
