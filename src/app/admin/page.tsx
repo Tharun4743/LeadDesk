@@ -644,6 +644,35 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
             </div>
+
+            <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="mb-3 flex items-center justify-between">
+                <h2 className="font-semibold text-zinc-900 dark:text-zinc-100">Upcoming Follow-ups</h2>
+                <button
+                  type="button"
+                  onClick={() => setTab("calendar")}
+                  className="text-xs font-medium text-violet-600 hover:underline dark:text-violet-400"
+                >
+                  Open Calendar
+                </button>
+              </div>
+              {stats.upcomingFollowUps.length === 0 ? (
+                <p className="text-sm text-zinc-500">No pending follow-ups.</p>
+              ) : (
+                <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                  {stats.upcomingFollowUps.slice(0, 3).map((f) => (
+                    <div key={f.id} className="flex items-center justify-between py-2 text-sm">
+                      <div>
+                        <span className="mr-2 font-mono text-xs text-zinc-400">{f.lead_number}</span>
+                        <span className="font-medium">{f.customer_name}</span>
+                        <span className="ml-2 text-xs text-zinc-500">• {f.notes || "Follow-up"}</span>
+                      </div>
+                      <span className="text-xs text-zinc-500">{new Date(f.scheduled_at).toLocaleDateString()}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         )}
 
