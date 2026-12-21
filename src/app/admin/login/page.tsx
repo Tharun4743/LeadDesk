@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import { LeadDeskLogo } from "@/components/LeadDeskLogo";
 import {
@@ -20,6 +20,8 @@ type Mode = "login" | "signup" | "setup" | "forgot" | "verify-otp" | "reset";
 
 export default function AdminLoginPage() {
   const router = useRouter();
+  const pathname = usePathname();
+  const isEmployeeLogin = pathname?.startsWith("/employee");
   const [mode, setMode] = useState<Mode>("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -311,7 +313,7 @@ export default function AdminLoginPage() {
           </form>
         )}
 
-        {(mode === "login" || mode === "signup") && (
+        {isEmployeeLogin && (mode === "login" || mode === "signup") && (
           <div className="mb-5 grid grid-cols-2 rounded-xl bg-zinc-100 p-1 dark:bg-zinc-800">
             <button
               type="button"
