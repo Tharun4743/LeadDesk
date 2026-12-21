@@ -202,7 +202,9 @@ export default function AdminLoginPage() {
     mode === "setup"
       ? "Initial Administrator Setup"
       : mode === "login"
-      ? "LeadDesk Admin Sign In"
+      ? "LeadDesk Staff Sign In"
+      : mode === "signup"
+      ? "Employee Sign Up"
       : mode === "forgot"
       ? "Forgot Password"
       : "Reset Password";
