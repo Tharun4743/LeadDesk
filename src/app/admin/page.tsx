@@ -536,6 +536,21 @@ export default function AdminDashboardPage() {
 
         <main className="flex-1 overflow-y-auto p-4 sm:p-6">
           <div className="w-full">
+            <div className="hidden lg:flex items-center justify-end mb-2">
+              <button
+                type="button"
+                onClick={() => setTab("notifications")}
+                aria-label="Notifications"
+                title="Notifications"
+                className={`rounded-lg border border-zinc-200 bg-white p-2 shadow-sm transition dark:border-zinc-800 dark:bg-zinc-900 ${
+                  tab === "notifications"
+                    ? "text-rose-600 dark:text-rose-400"
+                    : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                }`}
+              >
+                <Bell className="h-4 w-4" />
+              </button>
+            </div>
         {/* Authenticated Skeleton Loading for stats-dependent tabs */}
         {!stats && (tab === "overview" || tab === "followups" || tab === "calendar" || tab === "analytics" || tab === "notifications") && (
           <div className="space-y-6 animate-pulse">
