@@ -111,8 +111,7 @@ export default function TrackEnquiryPage() {
         <div className="ld-page-container flex items-center justify-between py-4">
           <LeadDeskLogo />
           <Link
-            href="/"
-            className="ld-btn-secondary h-10 px-3.5 text-sm"
+            href="/" className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E9E2F5] bg-white px-3 py-1.5 text-sm font-medium text-[#252044] shadow-sm transition hover:bg-[#F8F6FF]"
           >
             <ArrowLeft className="h-4 w-4 text-[#7C3AED]" /> Submit Enquiry
           </Link>
