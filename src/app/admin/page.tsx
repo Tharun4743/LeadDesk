@@ -473,10 +473,14 @@ export default function AdminDashboardPage() {
 
         <div className="border-t border-zinc-200 pt-4 dark:border-zinc-800">
           {me && !sidebarCollapsed && (
-            <a href="/profile" className="mb-3 block rounded-lg px-2 py-1.5 text-xs text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+            <button
+              type="button"
+              onClick={() => setTab("settings")}
+              className="mb-3 block w-full rounded-lg px-2 py-1.5 text-left text-xs text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+            >
               <div className="font-medium text-zinc-900 dark:text-zinc-100">{me.name}</div>
-              <div>{me.role} • My Profile</div>
-            </a>
+              <div>{me.role}</div>
+            </button>
           )}
           <button
             type="button"
