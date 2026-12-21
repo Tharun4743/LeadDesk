@@ -91,6 +91,11 @@
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
+.ld-input.pl-9,
+.ld-input.pl-10 {
+  padding-left: 2.5rem;
+}
+
 .ld-input:focus,
 .ld-select:focus,
 .ld-textarea:focus {
