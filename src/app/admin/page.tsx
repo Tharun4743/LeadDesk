@@ -1190,19 +1190,33 @@ export default function AdminDashboardPage() {
                       <td className="px-4 py-3 font-medium">{u.name}</td>
                       <td className="px-4 py-3">{u.email}</td>
                       <td className="px-4 py-3">
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-medium ${
-                            u.role === "super_admin"
-                              ? "bg-fuchsia-50 text-fuchsia-700 dark:bg-fuchsia-950/60 dark:text-fuchsia-300"
-                              : u.role === "admin"
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-medium ${
+                              u.role === "admin"
                                 ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
                                 : u.role === "sales_manager"
                                   ? "bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300"
                                   : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
-                          }`}
-                        >
-                          {u.role}
-                        </span>
+                            }`}
+                          >
+                            {u.role}
+                          </span>
+                          {u.is_active === false && (
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                const res = await fetch(`/api/users/${u.id}/approve`, { method: "POST" });
+                                if (res.ok) {
+                                  setUsers((prev) => prev.map((x) => (x.id === u.id ? { ...x, is_active: true } : x)));
+                                }
+                              }}
+                              className="rounded-md bg-emerald-600 px-2 py-0.5 text-xs font-medium text-white hover:bg-emerald-700"
+                            >
+                              Approve
+                            </button>
+                          )}
+                        </div>
                       </td>
                     </tr>
                   ))}

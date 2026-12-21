@@ -16,7 +16,7 @@ import {
   Loader2,
 } from "lucide-react";
 
-type Mode = "login" | "setup" | "forgot" | "verify-otp" | "reset";
+type Mode = "login" | "signup" | "setup" | "forgot" | "verify-otp" | "reset";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -42,6 +42,31 @@ export default function AdminLoginPage() {
       })
       .catch(() => {});
   }, []);
+
+  async function handleSignup(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    setInfo("");
+    try {
+      const res = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setError(data.error || "Unable to create account");
+        return;
+      }
+      setInfo(data.message || "Account created! Waiting for admin approval.");
+      setMode("login");
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   async function handleSetup(e: React.FormEvent) {
     e.preventDefault();
@@ -357,6 +382,89 @@ export default function AdminLoginPage() {
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
               {loading ? "Signing in..." : "Sign In"}
             </button>
+            <div className="text-center text-xs text-zinc-500">
+              New employee?{" "}
+              <button
+                type="button"
+                onClick={() => {
+                  setError("");
+                  setInfo("");
+                  setMode("signup");
+                }}
+                className="font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+              >
+                Request an account
+              </button>
+            </div>
+          </form>
+        )}
+
+        {mode === "signup" && (
+          <form onSubmit={handleSignup} className="space-y-4">
+            <p className="text-xs text-zinc-500">
+              Create your employee account. An administrator will approve it before you can sign in.
+            </p>
+            <div>
+              <label className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                Full Name
+              </label>
+              <input
+                required
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Enter your full name"
+                className="w-full rounded-lg border border-zinc-300 bg-transparent px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none dark:border-zinc-700"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                Work Email
+              </label>
+              <input
+                required
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your work email address"
+                className="w-full rounded-lg border border-zinc-300 bg-transparent px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none dark:border-zinc-700"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                Password
+              </label>
+              <input
+                required
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Create a strong password (min 8 chars)"
+                className="w-full rounded-lg border border-zinc-300 bg-transparent px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none dark:border-zinc-700"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={loading}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
+            >
+              {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+              {loading ? "Submitting..." : "Sign Up for Approval"}
+            </button>
+            <div className="text-center text-xs text-zinc-500">
+              Already have an account?{" "}
+              <button
+                type="button"
+                onClick={() => {
+                  setError("");
+                  setInfo("");
+                  setMode("login");
+                }}
+                className="font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+              >
+                Back to Sign In
+              </button>
+            </div>
           </form>
         )}
 
