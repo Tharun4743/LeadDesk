@@ -212,7 +212,7 @@ export default function AdminLoginPage() {
   return (
     <AmbientBackground>
       <div className="ld-auth-container">
-        <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-[#E9E2F5] bg-white shadow-[0_20px_60px_-15px_rgba(109,40,217,0.2)] lg:grid-cols-2">
+        <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-[#E9E2F5] bg-white shadow-[0_20px_60px_-15px_rgba(109,40,217,0.2)] dark:border-zinc-800 dark:bg-zinc-900 lg:grid-cols-2">
           <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#4F46E5] via-[#6D28D9] to-[#7C3AED] p-10 text-white lg:flex">
             <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/15" />
             <div className="pointer-events-none absolute -right-12 -top-12 h-96 w-96 rounded-full border border-white/10" />
