@@ -410,7 +410,7 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <div className="flex min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="flex min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50/50 text-zinc-900 dark:from-zinc-950 dark:via-zinc-950 dark:to-indigo-950/20 dark:text-zinc-100">
       {/* Sidebar */}
       <aside
         className={`hidden flex-col border-r border-zinc-200 bg-white p-3 transition-all md:flex dark:border-zinc-800 dark:bg-zinc-900 ${
