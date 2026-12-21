@@ -1,5 +1,16 @@
 # LeadDesk CRM
 
+![Part 1 Core](https://img.shields.io/badge/Part%201-Core%20Build-E51D3F?style=flat-square)
+![Part 2 Tests](https://img.shields.io/badge/Part%202-Tests%2014%2F14%20Passing-21804A?style=flat-square)
+![Part 3 Bug Hunt](https://img.shields.io/badge/Part%203-Bug%20Hunt-2861B5?style=flat-square)
+![Part 4 Scalability](https://img.shields.io/badge/Part%204-50k%2Fday%20Design-8B6BD6?style=flat-square)
+![Part 5 README](https://img.shields.io/badge/Part%205-Setup%20%26%20AI%20Disclosure-159FAD?style=flat-square)
+![Part X1 SOP-07](https://img.shields.io/badge/Part%20X1-SOP--07-986313?style=flat-square)
+![Part X2 Automation](https://img.shields.io/badge/Part%20X2-Automation%20Flowchart-A15BC7?style=flat-square)
+![Part X3 Ops](https://img.shields.io/badge/Part%20X3-Webhook%20%26%20Cron-E51D3F?style=flat-square)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js)
+![Neon PostgreSQL](https://img.shields.io/badge/Neon-PostgreSQL-00E599?style=flat-square&logo=postgresql&logoColor=000)
+
 Centralized Lead Management & CRM web application built for the Cybersync Technologies Software Development assessment. LeadDesk captures public enquiries, enforces validation, 24-hour duplicate protection, honeypot and persistent IP rate limiting, auto-assigns leads via round-robin, supports role-scoped Admin and Employee workspaces, provides direct customer enquiry tracking, and runs automated follow-up/webhook/daily summary workflows.
 
 ## Features
