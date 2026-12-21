@@ -1,5 +1,6 @@
 # LeadDesk CRM
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-leaddeskk.vercel.app-E51D3F?style=flat-square&logo=vercel)](https://leaddeskk.vercel.app/)
 ![Part 1 Core](https://img.shields.io/badge/Part%201-Core%20Build-E51D3F?style=flat-square)
 ![Part 2 Tests](https://img.shields.io/badge/Part%202-Tests%2014%2F14%20Passing-21804A?style=flat-square)
 ![Part 3 Bug Hunt](https://img.shields.io/badge/Part%203-Bug%20Hunt-2861B5?style=flat-square)
