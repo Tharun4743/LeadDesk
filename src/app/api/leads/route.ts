@@ -12,7 +12,7 @@ export async function POST(request: Request) {
  * Sales executives only see leads assigned to them (unless admin/super_admin).
  */
 export async function GET(request: Request) {
-  const auth = await requireAuth(["admin", "sales_executive"]);
+  const auth = await requireAuth(["admin", "sales_manager", "sales_executive"]);
   if (!auth.ok) return auth.response;
 
   const { searchParams } = new URL(request.url);

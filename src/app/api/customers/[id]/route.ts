@@ -6,7 +6,7 @@ import { getClientIp, recordAuditLog } from "@/lib/audit";
 type RouteContext = { params: Promise<{ id: string }> };
 
 export async function GET(_request: Request, context: RouteContext) {
-  const auth = await requireAuth(["admin", "sales_executive"]);
+  const auth = await requireAuth(["admin", "sales_manager", "sales_executive"]);
   if (!auth.ok) return auth.response;
 
   const { id } = await context.params;
@@ -41,7 +41,7 @@ export async function GET(_request: Request, context: RouteContext) {
 }
 
 export async function PATCH(request: Request, context: RouteContext) {
-  const auth = await requireAuth(["admin", "sales_executive"]);
+  const auth = await requireAuth(["admin", "sales_manager", "sales_executive"]);
   if (!auth.ok) return auth.response;
 
   const { id } = await context.params;

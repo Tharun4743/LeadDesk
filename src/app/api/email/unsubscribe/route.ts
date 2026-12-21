@@ -1,7 +1,17 @@
 import { NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
+import { checkRateLimitPersistent } from "@/lib/rateLimit";
+import { getClientIp } from "@/lib/audit";
 
 export async function POST(request: Request) {
+  const limit = await checkRateLimitPersistent(`unsub:${getClientIp(request)}`, 10);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please try again later." },
+      { status: 429 }
+    );
+  }
+
   let body: { email?: string; reason?: string };
   try {
     body = await request.json();
@@ -10,7 +20,7 @@ export async function POST(request: Request) {
   }
 
   const email = (body.email || "").trim().toLowerCase();
-  if (!email.includes("@")) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ ok: false, error: "Valid email is required" }, { status: 400 });
   }
 

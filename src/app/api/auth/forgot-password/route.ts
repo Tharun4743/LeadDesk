@@ -19,8 +19,16 @@ export async function POST(request: Request) {
   }
 
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-  if (!email) {
-    return NextResponse.json({ ok: false, error: "Email is required" }, { status: 400 });
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json({ ok: false, error: "Valid email is required" }, { status: 400 });
+  }
+
+  const emailLimit = await checkRateLimitPersistent(`forgot_email:${email}`, 3);
+  if (!emailLimit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many reset requests for this email. Please try again later." },
+      { status: 429 }
+    );
   }
 
   try {
@@ -48,13 +56,20 @@ export async function POST(request: Request) {
       });
     }
 
-    // Generate 6-digit OTP
+    // Generate 6-digit OTP & invalidate prior unused codes for this user
     const code = String(crypto.randomInt(100000, 999999));
     const tokenHash = hashOtp(code);
 
     await sql`
+      UPDATE password_reset_tokens
+      SET used = TRUE, used_at = NOW()
+      WHERE user_id = ${user.id} AND used = FALSE
+    `;
+
+    const inserted = await sql`
       INSERT INTO password_reset_tokens (user_id, token_hash, expires_at)
       VALUES (${user.id}, ${tokenHash}, NOW() + INTERVAL '15 minutes')
+      RETURNING id
     `;
 
     const mailRes = await sendBrevoEmail({
@@ -73,6 +88,9 @@ export async function POST(request: Request) {
     });
 
     if (!mailRes.ok) {
+      if (inserted[0]?.id) {
+        await sql`DELETE FROM password_reset_tokens WHERE id = ${inserted[0].id}`;
+      }
       console.error("[forgot-password] Brevo send failed:", mailRes.error);
       return NextResponse.json(
         { ok: false, error: "Email service is not configured or failed to send." },

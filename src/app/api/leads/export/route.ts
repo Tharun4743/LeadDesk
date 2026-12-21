@@ -4,7 +4,7 @@ import { requireAuth } from "@/lib/adminGuard";
 import { escapeCsvSafe } from "@/lib/csv";
 
 export async function GET(request: Request) {
-  const auth = await requireAuth(["admin", "sales_executive"]);
+  const auth = await requireAuth(["admin", "sales_manager", "sales_executive"]);
   if (!auth.ok) return auth.response;
 
   const { searchParams } = new URL(request.url);

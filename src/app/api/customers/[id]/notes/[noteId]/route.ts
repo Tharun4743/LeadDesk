@@ -5,7 +5,7 @@ import { requireAuth } from "@/lib/adminGuard";
 type RouteContext = { params: Promise<{ id: string; noteId: string }> };
 
 export async function PATCH(request: Request, context: RouteContext) {
-  const auth = await requireAuth(["admin", "sales_executive"]);
+  const auth = await requireAuth(["admin", "sales_manager", "sales_executive"]);
   if (!auth.ok) return auth.response;
 
   const { id, noteId } = await context.params;
@@ -41,7 +41,7 @@ export async function PATCH(request: Request, context: RouteContext) {
 }
 
 export async function DELETE(_request: Request, context: RouteContext) {
-  const auth = await requireAuth(["admin", "sales_executive"]);
+  const auth = await requireAuth(["admin", "sales_manager", "sales_executive"]);
   if (!auth.ok) return auth.response;
 
   const { id, noteId } = await context.params;
