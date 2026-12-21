@@ -658,11 +658,39 @@ export default function AdminDashboardPage() {
                       </td>
                       <td className="px-4 py-3">{l.service}</td>
                       <td className="px-4 py-3">
-                        <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium dark:bg-zinc-800">
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                            l.status === "NEW"
+                              ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                              : l.status === "CONTACTED"
+                                ? "bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300"
+                                : l.status === "QUALIFIED"
+                                  ? "bg-violet-50 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300"
+                                  : l.status === "CONVERTED"
+                                    ? "bg-green-50 text-green-700 dark:bg-green-950/60 dark:text-green-300"
+                                    : l.status === "LOST"
+                                      ? "bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
+                                      : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                          }`}
+                        >
                           {l.status}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-xs">{l.priority}</td>
+                      <td className="px-4 py-3 text-xs">
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                            l.priority === "URGENT"
+                              ? "bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
+                              : l.priority === "HIGH"
+                                ? "bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300"
+                                : l.priority === "MEDIUM"
+                                  ? "bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300"
+                                  : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                          }`}
+                        >
+                          {l.priority}
+                        </span>
+                      </td>
                       <td className="px-4 py-3 text-xs text-zinc-500">
                         {l.assigned_to_name || "Unassigned"}
                       </td>
