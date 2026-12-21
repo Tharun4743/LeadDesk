@@ -732,32 +732,67 @@ export default function AdminDashboardPage() {
         {/* Follow-ups & Calendar */}
         {(tab === "followups" || tab === "calendar") && stats && (
           <div className="space-y-4">
-            <h1 className="text-2xl font-bold">
-              {tab === "calendar" ? "Follow-up Calendar" : "Pending Follow-ups"}
-            </h1>
-            <div className="space-y-3">
-              {stats.upcomingFollowUps.map((f) => (
-                <div
-                  key={f.id}
-                  className="flex items-center justify-between rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h1 className="flex items-center gap-2.5 text-2xl font-bold">
+                {tab === "calendar" ? (
+                  <Calendar className="h-6 w-6 text-violet-500 dark:text-violet-400" />
+                ) : (
+                  <CalendarClock className="h-6 w-6 text-amber-500 dark:text-amber-400" />
+                )}
+                {tab === "calendar" ? "Follow-up Calendar" : "Pending Follow-ups"}
+              </h1>
+              {tab === "calendar" && (
+                <a
+                  href="https://calendar.google.com/calendar/r"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-violet-300 bg-violet-50 px-3 py-2 text-xs font-medium text-violet-700 transition hover:bg-violet-100 dark:border-violet-800 dark:bg-violet-950/50 dark:text-violet-300 dark:hover:bg-violet-900/60"
                 >
-                  <div>
-                    <div className="font-medium">
-                      {f.lead_number} — {f.customer_name}
+                  <Calendar className="h-3.5 w-3.5" /> Open Google Calendar
+                </a>
+              )}
+            </div>
+            <div className="space-y-3">
+              {stats.upcomingFollowUps.map((f) => {
+                const start = new Date(f.scheduled_at);
+                const end = new Date(start.getTime() + 30 * 60000);
+                const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+                const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
+                  `Follow-up: ${f.lead_number} - ${f.customer_name}`
+                )}&dates=${fmt(start)}/${fmt(end)}&details=${encodeURIComponent(f.notes || "LeadDesk follow-up")}`;
+                return (
+                  <div
+                    key={f.id}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 border-l-4 border-l-violet-500 bg-white p-4 dark:border-zinc-800 dark:border-l-violet-400 dark:bg-zinc-900"
+                  >
+                    <div>
+                      <div className="font-medium">
+                        {f.lead_number} — {f.customer_name}
+                      </div>
+                      <div className="text-xs text-zinc-500">
+                        Due: {start.toLocaleString()} • {f.notes || "No notes"}
+                      </div>
                     </div>
-                    <div className="text-xs text-zinc-500">
-                      Due: {new Date(f.scheduled_at).toLocaleString()} • {f.notes || "No notes"}
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={gcalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-medium text-violet-700 hover:bg-violet-100 dark:border-violet-800 dark:bg-violet-950/50 dark:text-violet-300"
+                      >
+                        <Calendar className="h-3.5 w-3.5" /> Add to Google Calendar
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => completeFollowUp(f.lead_id, f.id)}
+                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-700"
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5" /> Complete
+                      </button>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => completeFollowUp(f.lead_id, f.id)}
-                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-700"
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5" /> Complete
-                  </button>
-                </div>
-              ))}
+                );
+              })}
               {stats.upcomingFollowUps.length === 0 && (
                 <p className="text-sm text-zinc-500">No pending follow-ups.</p>
               )}
@@ -768,10 +803,13 @@ export default function AdminDashboardPage() {
         {/* Analytics */}
         {tab === "analytics" && stats && (
           <div className="space-y-6">
-            <h1 className="text-2xl font-bold">Analytics & Reports</h1>
+            <h1 className="flex items-center gap-2.5 text-2xl font-bold">
+              <ChartNoAxesCombined className="h-6 w-6 text-cyan-500 dark:text-cyan-400" />
+              Analytics &amp; Reports
+            </h1>
             <div className="grid gap-6 md:grid-cols-2">
-              <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-                <h2 className="mb-3 font-semibold">Leads by Status</h2>
+              <div className="rounded-xl border border-zinc-200 border-t-2 border-t-indigo-500 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                <h2 className="mb-3 font-semibold text-indigo-600 dark:text-indigo-400">Leads by Status</h2>
                 <div className="space-y-2">
                   {stats.charts.byStatus.map((row) => (
                     <div key={row.status} className="flex items-center justify-between text-sm">
@@ -822,7 +860,10 @@ export default function AdminDashboardPage() {
         {tab === "notifications" && stats && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h1 className="text-2xl font-bold">Notification Center</h1>
+              <h1 className="flex items-center gap-2.5 text-2xl font-bold">
+                <Bell className="h-6 w-6 text-rose-500 dark:text-rose-400" />
+                Notification Center
+              </h1>
               <button
                 type="button"
                 onClick={handleTestTelegram}
@@ -846,11 +887,27 @@ export default function AdminDashboardPage() {
                 <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
                   {stats.recentNotifications.map((n) => (
                     <tr key={n.id}>
-                      <td className="px-4 py-3">{n.lead_number || "Test"}</td>
-                      <td className="px-4 py-3">{n.channel}</td>
-                      <td className="px-4 py-3">{n.status}</td>
+                      <td className="px-4 py-3 font-mono text-xs font-medium">{n.lead_number || "Test"}</td>
+                      <td className="px-4 py-3">
+                        <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
+                          {n.channel}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3">
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                            n.status === "SENT"
+                              ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                              : n.status === "SKIPPED"
+                                ? "bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300"
+                                : "bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
+                          }`}
+                        >
+                          {n.status}
+                        </span>
+                      </td>
                       <td className="px-4 py-3">{n.attempts}</td>
-                      <td className="px-4 py-3 text-xs text-red-500">{n.error_message || "-"}</td>
+                      <td className="px-4 py-3 text-xs text-rose-500">{n.error_message || "-"}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -890,7 +947,10 @@ export default function AdminDashboardPage() {
         {/* Users & Roles */}
         {tab === "users" && (
           <div className="space-y-6">
-            <h1 className="text-2xl font-bold">Users & Roles</h1>
+            <h1 className="flex items-center gap-2.5 text-2xl font-bold">
+              <ShieldCheck className="h-6 w-6 text-fuchsia-500 dark:text-fuchsia-400" />
+              Users &amp; Roles
+            </h1>
             <form
               onSubmit={handleCreateUser}
               className="grid gap-3 rounded-xl border border-zinc-200 bg-white p-5 sm:grid-cols-4 dark:border-zinc-800 dark:bg-zinc-900"
@@ -952,7 +1012,21 @@ export default function AdminDashboardPage() {
                     <tr key={u.id}>
                       <td className="px-4 py-3 font-medium">{u.name}</td>
                       <td className="px-4 py-3">{u.email}</td>
-                      <td className="px-4 py-3 font-mono text-xs">{u.role}</td>
+                      <td className="px-4 py-3">
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-medium ${
+                            u.role === "super_admin"
+                              ? "bg-fuchsia-50 text-fuchsia-700 dark:bg-fuchsia-950/60 dark:text-fuchsia-300"
+                              : u.role === "admin"
+                                ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
+                                : u.role === "sales_manager"
+                                  ? "bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300"
+                                  : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                          }`}
+                        >
+                          {u.role}
+                        </span>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
