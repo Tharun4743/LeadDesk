@@ -617,21 +617,26 @@ export default function AdminDashboardPage() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
-                { label: "Total Leads", value: stats.summary.total, border: "border-t-2 border-t-indigo-500", text: "text-indigo-600 dark:text-indigo-400" },
-                { label: "New Leads", value: stats.summary.new, border: "border-t-2 border-t-emerald-500", text: "text-emerald-600 dark:text-emerald-400" },
-                { label: "Contacted", value: stats.summary.contacted, border: "border-t-2 border-t-sky-500", text: "text-sky-600 dark:text-sky-400" },
-                { label: "Qualified", value: stats.summary.qualified, border: "border-t-2 border-t-violet-500", text: "text-violet-600 dark:text-violet-400" },
-                { label: "Proposals Sent", value: stats.summary.proposalSent, border: "border-t-2 border-t-amber-500", text: "text-amber-600 dark:text-amber-400" },
-                { label: "Converted", value: stats.summary.converted, border: "border-t-2 border-t-green-500", text: "text-green-600 dark:text-green-400" },
-                { label: "Lost", value: stats.summary.lost, border: "border-t-2 border-t-rose-500", text: "text-rose-600 dark:text-rose-400" },
-                { label: "Conversion Rate", value: `${stats.summary.conversionRate}%`, border: "border-t-2 border-t-cyan-500", text: "text-cyan-600 dark:text-cyan-400" },
+                { label: "Total Leads", value: stats.summary.total, border: "border-t-2 border-t-indigo-500", text: "text-indigo-600 dark:text-indigo-400", badge: "bg-indigo-500", icon: <Users className="h-5 w-5 text-white" /> },
+                { label: "New Leads", value: stats.summary.new, border: "border-t-2 border-t-emerald-500", text: "text-emerald-600 dark:text-emerald-400", badge: "bg-emerald-500", icon: <UserPlus className="h-5 w-5 text-white" /> },
+                { label: "Contacted", value: stats.summary.contacted, border: "border-t-2 border-t-sky-500", text: "text-sky-600 dark:text-sky-400", badge: "bg-sky-500", icon: <Phone className="h-5 w-5 text-white" /> },
+                { label: "Qualified", value: stats.summary.qualified, border: "border-t-2 border-t-violet-500", text: "text-violet-600 dark:text-violet-400", badge: "bg-violet-500", icon: <CheckCircle2 className="h-5 w-5 text-white" /> },
+                { label: "Proposals Sent", value: stats.summary.proposalSent, border: "border-t-2 border-t-amber-500", text: "text-amber-600 dark:text-amber-400", badge: "bg-amber-500", icon: <Send className="h-5 w-5 text-white" /> },
+                { label: "Converted", value: stats.summary.converted, border: "border-t-2 border-t-green-500", text: "text-green-600 dark:text-green-400", badge: "bg-green-500", icon: <UserCheck className="h-5 w-5 text-white" /> },
+                { label: "Lost", value: stats.summary.lost, border: "border-t-2 border-t-rose-500", text: "text-rose-600 dark:text-rose-400", badge: "bg-rose-500", icon: <X className="h-5 w-5 text-white" /> },
+                { label: "Conversion Rate", value: `${stats.summary.conversionRate}%`, border: "border-t-2 border-t-cyan-500", text: "text-cyan-600 dark:text-cyan-400", badge: "bg-cyan-500", icon: <ChartNoAxesCombined className="h-5 w-5 text-white" /> },
               ].map((card) => (
                 <div
                   key={card.label}
-                  className={`rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900 ${card.border}`}
+                  className={`flex items-center justify-between rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-[#141418] ${card.border}`}
                 >
-                  <div className="text-xs font-medium uppercase text-zinc-500">{card.label}</div>
-                  <div className={`mt-2 text-2xl font-bold ${card.text}`}>{card.value}</div>
+                  <div>
+                    <div className="text-xs font-medium uppercase text-zinc-500 dark:text-zinc-400">{card.label}</div>
+                    <div className={`mt-2 text-2xl font-bold ${card.text}`}>{card.value}</div>
+                  </div>
+                  <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl shadow-sm ${card.badge}`}>
+                    {card.icon}
+                  </div>
                 </div>
               ))}
             </div>
