@@ -3,12 +3,12 @@ import { NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
 import { hashToken } from "@/lib/auth";
 import { sendBrevoEmail } from "@/lib/brevo";
-import { checkRateLimit } from "@/lib/rateLimit";
+import { checkRateLimitPersistent } from "@/lib/rateLimit";
 import { getClientIp } from "@/lib/audit";
 
 export async function POST(request: Request) {
   const ip = getClientIp(request);
-  const limit = checkRateLimit(`track:${ip}`);
+  const limit = await checkRateLimitPersistent(`track:${ip}`);
   if (!limit.allowed) {
     return NextResponse.json({ ok: false, error: "Too many requests. Please try again later." }, { status: 429 });
   }

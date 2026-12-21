@@ -19,7 +19,7 @@ export async function GET() {
   const token = cookieStore.get("leaddesk_tracking_session")?.value;
   const payload = verifySessionToken(token);
 
-  if (!payload || !payload.sid.startsWith("track:")) {
+  if (!payload || payload.purpose !== "tracking" || !payload.sid.startsWith("track:")) {
     return NextResponse.json({ ok: false, error: "Tracking verification required" }, { status: 401 });
   }
 

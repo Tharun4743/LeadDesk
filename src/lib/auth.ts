@@ -8,6 +8,7 @@ export interface SessionPayload {
   email: string;
   name: string;
   role: UserRole;
+  purpose?: "staff" | "tracking";
   exp: number;
 }
 
@@ -47,9 +48,15 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
 
 export function signSessionToken(
   user: Omit<SessionPayload, "exp">,
-  rememberMe = false
+  rememberMe = false,
+  customTtlSeconds?: number
 ): string {
-  const ttl = rememberMe ? REMEMBER_ME_TTL_SECONDS : DEFAULT_TTL_SECONDS;
+  const ttl =
+    typeof customTtlSeconds === "number" && customTtlSeconds > 0
+      ? customTtlSeconds
+      : rememberMe
+        ? REMEMBER_ME_TTL_SECONDS
+        : DEFAULT_TTL_SECONDS;
   const payload: SessionPayload = {
     ...user,
     exp: Math.floor(Date.now() / 1000) + ttl,

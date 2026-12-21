@@ -16,7 +16,7 @@ export async function requireAuth(allowedRoles?: UserRole[]): Promise<AuthResult
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   const user = verifySessionToken(token);
 
-  if (!user) {
+  if (!user || user.purpose === "tracking" || user.sid?.startsWith("track:")) {
     return {
       ok: false,
       response: NextResponse.json(

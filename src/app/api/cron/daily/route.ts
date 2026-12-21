@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
 import { notifyFollowUpDue } from "@/lib/telegram";
@@ -12,9 +13,16 @@ export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
   const headerSecret =
     request.headers.get("x-cron-secret") ||
-    request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
+    request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ||
+    "";
 
-  if (!secret || headerSecret !== secret) {
+  const expectedBuf = Buffer.from(secret || "");
+  const actualBuf = Buffer.from(headerSecret);
+  if (
+    !secret ||
+    actualBuf.length !== expectedBuf.length ||
+    !crypto.timingSafeEqual(actualBuf, expectedBuf)
+  ) {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   }
 

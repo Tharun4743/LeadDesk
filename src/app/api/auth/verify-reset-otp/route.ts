@@ -1,8 +1,17 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
+import { checkRateLimitPersistent } from "@/lib/rateLimit";
+import { getClientIp } from "@/lib/audit";
 
 export async function POST(request: Request) {
+  const limit = await checkRateLimitPersistent(`verify_reset_otp:${getClientIp(request)}`);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many verification attempts. Please try again later." },
+      { status: 429 }
+    );
+  }
   let body: { email?: string; code?: string };
   try {
     body = await request.json();

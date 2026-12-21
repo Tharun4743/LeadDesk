@@ -71,13 +71,18 @@ export async function POST(request: Request) {
       `,
     ]);
 
-    const token = signSessionToken({
-      sid: `track:${row.lead_id}`,
-      userId: row.lead_id,
-      email: row.email,
-      name: row.lead_number,
-      role: "sales_executive",
-    });
+    const token = signSessionToken(
+      {
+        sid: `track:${row.lead_id}`,
+        userId: row.lead_id,
+        email: row.email,
+        name: row.lead_number,
+        role: "sales_executive",
+        purpose: "tracking",
+      },
+      false,
+      60 * 60 * 2 // 2 hours (matches cookie maxAge)
+    );
 
     const response = NextResponse.json({
       ok: true,
