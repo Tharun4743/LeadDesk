@@ -124,8 +124,7 @@ export default function AdminDashboardPage() {
   const setTab = useCallback((next: NavTab) => {
     setTabState(next);
     if (typeof window !== "undefined") {
-      const url = next === "overview" ? "/admin" : `/admin?tab=${next}`;
-      window.history.replaceState(null, "", url);
+      window.history.replaceState(null, "", `/admin?tab=${next}`);
     }
   }, []);
 
@@ -135,6 +134,8 @@ export default function AdminDashboardPage() {
       const valid: NavTab[] = ["overview", "leads", "new", "followups", "calendar", "notifications", "analytics", "users", "settings"];
       if (p && valid.includes(p)) {
         setTabState(p);
+      } else {
+        window.history.replaceState(null, "", "/admin?tab=overview");
       }
     }
   }, []);
