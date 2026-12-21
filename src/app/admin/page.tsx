@@ -121,12 +121,16 @@ export default function AdminDashboardPage() {
   const router = useRouter();
   const [tab, setTabState] = useState<NavTab>("overview");
   const setTab = useCallback((next: NavTab) => {
+    if (next === "settings") {
+      router.push("/profile");
+      return;
+    }
     setTabState(next);
     if (typeof window !== "undefined") {
       const url = next === "overview" ? "/admin" : `/admin?tab=${next}`;
       window.history.replaceState(null, "", url);
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
