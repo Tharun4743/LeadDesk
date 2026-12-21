@@ -888,8 +888,8 @@ export default function AdminDashboardPage() {
                   ))}
                 </div>
               </div>
-              <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-                <h2 className="mb-3 font-semibold">Service Demand</h2>
+              <div className="rounded-xl border border-zinc-200 border-t-2 border-t-emerald-500 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                <h2 className="mb-3 font-semibold text-emerald-600 dark:text-emerald-400">Service Demand</h2>
                 <div className="space-y-2">
                   {stats.charts.serviceDistribution.map((row) => (
                     <div key={row.service} className="flex items-center justify-between text-sm">
@@ -899,8 +899,8 @@ export default function AdminDashboardPage() {
                   ))}
                 </div>
               </div>
-              <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-                <h2 className="mb-3 font-semibold">Enquiry Sources</h2>
+              <div className="rounded-xl border border-zinc-200 border-t-2 border-t-amber-500 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                <h2 className="mb-3 font-semibold text-amber-600 dark:text-amber-400">Enquiry Sources</h2>
                 <div className="space-y-2">
                   {stats.charts.sourceDistribution.map((row) => (
                     <div key={row.source} className="flex items-center justify-between text-sm">
@@ -910,8 +910,8 @@ export default function AdminDashboardPage() {
                   ))}
                 </div>
               </div>
-              <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-                <h2 className="mb-3 font-semibold">Last 30 Days Trend</h2>
+              <div className="rounded-xl border border-zinc-200 border-t-2 border-t-cyan-500 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                <h2 className="mb-3 font-semibold text-cyan-600 dark:text-cyan-400">Last 30 Days Trend</h2>
                 <div className="space-y-1 text-sm">
                   {stats.charts.dailyTrends.map((row) => (
                     <div key={row.day} className="flex items-center justify-between">
