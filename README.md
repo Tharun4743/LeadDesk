@@ -1,58 +1,95 @@
 # LeadDesk CRM
 
-Centralized, ₹0-budget Lead Management & CRM system built with Next.js 16, React 19, Tailwind CSS, Lucide React, Neon PostgreSQL, Telegram Bot API, and Brevo Free Tier.
+Centralized Lead Management & CRM web application built for the Cybersync Technologies Software Development assessment. LeadDesk captures public enquiries, enforces validation, 24-hour duplicate protection, honeypot and persistent IP rate limiting, auto-assigns leads via round-robin, supports role-scoped Admin and Employee workspaces, provides direct customer enquiry tracking, and runs automated follow-up/webhook/daily summary workflows.
 
-## Quick Start
+## Features
+- **Public Enquiry Form (`/`)** — Name, email, Indian 10-digit phone number, company, service, budget dropdown (server allowlist), and message.
+- **Validation & Duplicate Protection** — Independent browser and server validation; rolling 24-hour email OR phone matching updates the existing lead instead of creating a duplicate.
+- **Spam Protection** — Hidden honeypot field and persistent PostgreSQL IP rate limiting (`5` submissions per rolling hour via `rate_limit_records`).
+- **Direct Customer Tracking (`/track-enquiry`)** — Public lookup by Enquiry ID (e.g. `LD-0005`) or registered email returning only safe public status and timeline events (no login or OTP required).
+- **Admin & Employee Workspace (`/admin`, `/login`)** — `bcryptjs` password hashing, HMAC-SHA256 signed DB-backed sessions (`HttpOnly`, `SameSite=lax`, `Secure` in production), role-scoped navigation (`Users & Roles` and `Settings` restricted to Admin), search, filters, pagination, status history, notes, follow-ups, calendar, analytics, notifications, and CSV export API (`GET /api/leads/export` with formula-injection neutralization).
+- **Auto-Assignment** — Round-robin assignment across `teams` / `team_members` / `assignment_rules` with `assignment_history` audit logging.
+- **Automation & Operations** — Durable qualified-lead webhook outbox (`webhook_deliveries`) with retries, protected daily summary cron endpoint (`GET /api/cron/daily` with `CRON_SECRET`), and non-developer operations guide (`OPERATIONS.md`).
+- **Global Theme Switcher** — Centralized `ThemeProvider` + `GlobalThemeSwitcher` with persistent Light/Dark mode (`localStorage`).
 
-1. Install dependencies:
+## Technology Stack
+- **Frontend:** Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Lucide React
+- **Backend:** Next.js Route Handlers (`src/app/api/**`)
+- **Database:** Neon PostgreSQL (`@neondatabase/serverless`) — 53 base tables in `public` schema
+- **Security:** `bcryptjs`, HMAC-SHA256 signed cookies, DB-backed sessions, persistent rate limiting
+- **Testing:** Vitest (`v5.1.2`)
+- **Integrations:** Outbound webhook (`LEAD_QUALIFIED_WEBHOOK_URL`), Telegram Bot API, Brevo Free Tier
+
+## How to Run Locally
+
+1. **Install dependencies:**
    ```bash
    npm install
    ```
-2. Copy `.env.example` to `.env.local` and configure:
-   - `DATABASE_URL` (Neon PostgreSQL connection string)
-   - `ADMIN_SESSION_SECRET` (random 32+ char secret)
-   - `TELEGRAM_BOT_TOKEN` & `TELEGRAM_CHAT_ID`
-   - `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME`
-   - `CRON_SECRET`
-3. Run `db/schema.sql` and migrations in `db/migrations/` against your Neon database.
-4. Start the development server:
+2. **Configure environment variables:**
+   Copy `.env.example` to `.env.local` and fill in your values.
+3. **Run database schema & migrations:**
+   Apply `db/schema.sql` and migrations in `db/migrations/` to your Neon PostgreSQL database.
+4. **Start the development server:**
    ```bash
    npm run dev
    ```
-5. Open `http://localhost:3000` for the public enquiry form and `http://localhost:3000/admin` for the CRM dashboard (first-time visit to `/admin/login` prompts for Initial Super Admin Setup).
+5. **Open the app:**
+   - Public enquiry: `http://localhost:3000`
+   - Public tracking: `http://localhost:3000/track-enquiry`
+   - Login / Admin & Employee workspace: `http://localhost:3000/login`
 
 ## Scripts
-- `npm run dev` — Start Next.js development server
+- `npm run dev` — Start development server
 - `npm run build` — Production build + TypeScript check
-- `npm test` — Run Vitest unit & security tests
+- `npm test` — Run Vitest automated test suite
 
-## Design Note — Admin Authentication (deviation from spec, deliberate)
-The brief suggested "login with a password from an environment variable". This build instead stores admin credentials in the database as **bcrypt hashes** with DB-backed sessions, RBAC roles, password reset via email OTP, and audit logging. Reason: an env-var password cannot be rotated without redeploying, cannot support multiple staff accounts, and cannot be revoked per-user. The env var is still used for `ADMIN_SESSION_SECRET` (cookie signing). The test admin password is shared privately by email, never committed to the repo.
+## Environment Variables (Names Only)
+```env
+DATABASE_URL=
+ADMIN_SESSION_SECRET=
+CRON_SECRET=
+LEAD_QUALIFIED_WEBHOOK_URL=
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+BREVO_API_KEY=
+BREVO_SENDER_EMAIL=
+BREVO_SENDER_NAME=
+NODE_ENV=
+```
 
-## What I'd Improve With 2 More Days
-1. **Distributed rate limiting** — move the IP limiter to Upstash Redis so counters are shared across serverless instances (currently per-instance, documented in `src/lib/rateLimit.ts`).
-2. **E2E tests** — Playwright tests for the full enquiry → admin status-change → CSV export flow, plus a CI pipeline that runs `tsc`, `vitest`, and the build on every push.
-3. **Webhook dead-letter visibility** — an admin UI page listing `webhook_deliveries` rows with retry buttons and error messages (the outbox + retry sweep already exist in `src/lib/webhookOutbox.ts`).
-4. **Phone normalization** — store E.164 (`+919876543210`) so duplicate detection isn't defeated by formatting differences like `+91 98765 43210`.
-5. **Observability** — structured JSON logs and an alert when the daily cron returns non-200 or when `notification_logs` accumulates FAILED rows.
+## Testing
+Run the automated suite with:
+```bash
+npm test
+```
+Latest verified result: **6 test files passed, 14 tests passed** (`579ms`). See `TESTING.md` for details.
 
-## AI Assistance Disclosure
-Built with an AI coding assistant (Antigravity/Claude). AI-generated: boilerplate CRUD routes, SQL migrations, LaTeX-free docs scaffolding, and test skeletons. Written/reviewed and verified by hand: the security model (bcrypt + signed sessions + RBAC), the 24h duplicate rule in `src/lib/leadService.ts`, the rate limiter design, the webhook outbox with retry/backoff, and every claim in this README. All code was run locally (`npm run build`, `npm test`) before submission.
+## What breaks first at 50,000 leads per day and 20 staff?
 
-## Scaling Design (50,000 leads/day, 20 staff)
-At 50,000 leads/day (~0.6 req/s average, higher at peak), **Neon serverless connection limits and in-memory IP rate limiting** break first. In-memory rate limits reset across serverless instances, and unindexed `ILIKE '%q%'` searches degrade as `leads` grows past 1M rows.
+At 50,000 leads per day (~0.6 writes/sec average, much higher in bursts), database connection limits, duplicate-check queries, and unindexed searches break first. Without load testing, we should not claim the current setup handles this volume reliably.
 
-To scale:
-1. **Rate Limiting:** Move IP rate limiting to Upstash Redis (or a Neon `rate_limit_records` table) for shared atomic counters.
-2. **Database & Search:** Use Neon's pooled connection string, add GIN trigram (`pg_trgm`) indexes for `customer_name`/`email`/`phone` search, and use keyset pagination instead of `OFFSET`.
-3. **Webhooks & Notifications:** Enqueue events in `notification_outbox` and process them via a dedicated worker/queue (e.g., Vercel Queues or QStash) with exponential backoff.
-4. **Observability:** Add structured JSON logging and alerts on 5xx spikes or dead-lettered webhooks.
+- **Database & connections:** Serverless functions opening direct connections can exhaust Neon limits. Use connection pooling and tune pool size.
+- **Duplicate checks & search:** Rolling 24-hour email/phone matching and `ILIKE` searches slow down rapidly past 1M rows. Add composite indexes on normalized `(email, created_at)` and `(phone, created_at)`, plus GIN trigram indexes for text search and keyset pagination.
+- **Rate limiting:** Process memory resets across serverless instances. Keep atomic counters in a shared store (PostgreSQL `rate_limit_records` or Redis).
+- **Dashboard & CSV export:** Heavy `COUNT`/`GROUP BY` aggregations and synchronous full-table CSV exports can time out. Cache dashboard aggregates and stream or offload large exports.
+- **Webhooks & background jobs:** Synchronous outbound calls block requests. Use a durable outbox, background workers, queues, retries, and structured monitoring/alerts.
 
 ## What I Would Improve With 2 More Days
-1. Add full Playwright end-to-end browser tests covering the public enquiry form, `/track-enquiry` OTP flow, and `/admin` CRUD.
-2. Add a dedicated Kanban drag-and-drop UI for `/admin` Deals & Tasks alongside the existing APIs.
-3. Add a Redis-backed rate limiter (Upstash) and a dedicated dead-letter webhook retry UI.
+1. **Wire the Export CSV button** into the `/admin?tab=leads` toolbar (the backend `GET /api/leads/export` endpoint is already implemented).
+2. **Full Settings UI & dead-letter webhook retry panel** so admins can manage settings and inspect/retry failed `webhook_deliveries` rows directly from `/admin?tab=settings`.
+3. **End-to-end Playwright CI suite** running `tsc`, `vitest`, `next build`, and full browser flows automatically on every push.
+4. **Structured observability** with JSON logging and alerts on cron failures or repeated webhook errors.
 
-## AI-Assisted Development Disclosure
-- **Built with AI assistance:** Next.js App Router API routes, Neon PostgreSQL schema & migrations (`003`–`013`), Tailwind CSS UI pages (`/`, `/admin`, `/admin/login`, `/track-enquiry`, `/profile`), Brevo/Telegram integrations, and Vitest unit tests.
-- **Manually reviewed & verified:** Environment variable configuration (`.env.local`), Neon database provisioning, Telegram bot setup (`@LeadDesk_Connect_Bot`), and local/browser verification.
+## AI Assistance Disclosure
+- **Developed with AI assistance:** Next.js App Router API routes, SQL migrations, Tailwind CSS UI layouts, Lead Details drawer responsive fixes, global Light/Dark theme switcher, Vitest test scaffolding, and supporting documentation.
+- **Reviewed, configured & verified:** Neon PostgreSQL database setup, round-robin assignment seeding, direct tracking bug fix (`setStep("view")`), `npm test` (14/14 passing), `npm run build` (0 errors, 78/78 pages), and live Remote Chrome QA verification.
+
+## Documentation
+- `OPERATIONS.md` — Non-developer operations and recovery guide
+- `BUG_HUNT.md` — Security bug hunt and fixed login implementation
+- `AUTOMATION.md` — X2 automation proposal and Mermaid flowchart
+- `TESTING.md` — Automated and live test results
+- `ARCHITECTURE.md` — System architecture and stack overview
+- `SECURITY.md` — Security controls and hardening details
+- `docs/qa/` — Full QA route inventory, role reports, bug tracker, and final QA report

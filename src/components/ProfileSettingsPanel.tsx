@@ -121,8 +121,8 @@ export function ProfileSettingsPanel() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[100dvh] items-center justify-center bg-zinc-50 dark:bg-zinc-950">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+      <div className="flex min-h-[240px] items-center justify-center rounded-2xl border border-[#EEE7EB] bg-white dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#E51D3F] border-t-transparent" />
       </div>
     );
   }

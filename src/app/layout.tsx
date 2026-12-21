@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { FloatingThemeSwitcher } from "@/components/GlobalThemeSwitcher";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,11 +23,16 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("leaddesk_theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}`,
+            __html: `try{var t=localStorage.getItem("leaddesk_theme")==="dark"?"dark":"light";document.documentElement.setAttribute("data-theme",t);if(t==="dark"){document.documentElement.classList.add("dark")}}catch(e){}`,
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <ThemeProvider>
+          <FloatingThemeSwitcher />
+          {children}
+        </ThemeProvider>
+      </body>
     </html>
   );
 }
