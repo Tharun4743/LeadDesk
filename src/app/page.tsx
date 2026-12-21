@@ -81,7 +81,7 @@ export default function PublicEnquiryPage() {
           <LeadDeskLogo />
           <div className="flex items-center gap-3">
             <Link
-              href="/track-enquiry" className="whitespace-nowrap ld-btn-secondary h-10 px-3.5 text-sm"
+              href="/track-enquiry" className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E9E2F5] bg-white px-3 py-1.5 text-sm font-medium text-[#252044] shadow-sm transition hover:bg-[#F8F6FF]"
             >
               <ClipboardList className="h-4 w-4 text-[#7C3AED]" />
               <span>Track Enquiry</span>
@@ -290,7 +290,7 @@ export default function PublicEnquiryPage() {
         <div className="mt-6 text-center text-sm text-[#6B6490]">
           Already submitted an enquiry?{" "}
           <Link
-            href="/track-enquiry" className="whitespace-nowrap font-semibold text-[#7C3AED] hover:underline"
+            href="/track-enquiry" className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E9E2F5] bg-white px-3 py-1.5 text-sm font-medium text-[#252044] shadow-sm transition hover:bg-[#F8F6FF]"
           >
             Track My Enquiry
           </Link>
