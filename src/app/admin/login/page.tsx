@@ -441,20 +441,22 @@ export default function AdminLoginPage() {
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
               {loading ? "Signing in..." : "Sign In"}
             </button>
-            <div className="text-center text-xs text-zinc-500">
-              New employee?{" "}
-              <button
-                type="button"
-                onClick={() => {
-                  setError("");
-                  setInfo("");
-                  setMode("signup");
-                }}
-                className="font-medium text-indigo-600 hover:underline dark:text-indigo-400"
-              >
-                Request an account
-              </button>
-            </div>
+            {isEmployeeLogin && (
+              <div className="text-center text-xs text-zinc-500">
+                New employee?{" "}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setError("");
+                    setInfo("");
+                    setMode("signup");
+                  }}
+                  className="font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+                >
+                  Request an account
+                </button>
+              </div>
+            )}
           </form>
         )}
 
