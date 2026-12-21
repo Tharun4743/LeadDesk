@@ -986,11 +986,16 @@ export default function AdminDashboardPage() {
               <Settings className="h-6 w-6 text-slate-500 dark:text-slate-400" />
               Settings
             </h1>
-            <iframe
-              src="/profile"
-              title="Profile & Account Settings"
-              className="h-[calc(100vh-10rem)] w-full rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950"
-            />
+            <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+              <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                Signed-in Account
+              </h2>
+              <div className="mt-3 space-y-1 text-sm text-zinc-600 dark:text-zinc-400">
+                <p><span className="font-medium text-zinc-900 dark:text-zinc-100">Name:</span> {user.name}</p>
+                <p><span className="font-medium text-zinc-900 dark:text-zinc-100">Email:</span> {user.email}</p>
+                <p><span className="font-medium text-zinc-900 dark:text-zinc-100">Role:</span> <span className="font-mono uppercase">{user.role}</span></p>
+              </div>
+            </div>
           </div>
         )}
 
