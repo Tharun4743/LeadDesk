@@ -531,7 +531,8 @@ export default function AdminDashboardPage() {
 
         <main className="flex-1 overflow-x-hidden overflow-y-auto">
           <div className="ld-page-container py-6 sm:py-8">
-            <div className="mb-6 hidden items-center justify-between gap-4 md:flex">
+            {tab === "overview" && (
+              <div className="mb-6 hidden items-center justify-between gap-4 md:flex">
               <div className="relative w-full max-w-md">
                 <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-[#77758F]" />
                 <input
@@ -571,6 +572,7 @@ export default function AdminDashboardPage() {
                 </button>
               </div>
             </div>
+            )}
         {/* Authenticated Skeleton Loading for stats-dependent tabs */}
         {!stats && (tab === "overview" || tab === "followups" || tab === "calendar" || tab === "analytics" || tab === "notifications") && (
           <div className="space-y-6 animate-pulse">
