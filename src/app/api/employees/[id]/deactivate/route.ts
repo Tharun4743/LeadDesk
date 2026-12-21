@@ -19,7 +19,7 @@ export async function POST(request: Request, context: RouteContext) {
     const target = targetRows[0] as { id: string; role: string; is_active: boolean };
 
     if (target.role === "admin") {
-      if (auth.user.role !== "super_admin") {
+      if (auth.user.role !== "admin") {
         return NextResponse.json({ ok: false, error: "Admin cannot deactivate Super Admin" }, { status: 403 });
       }
       const activeSupers = await sql`

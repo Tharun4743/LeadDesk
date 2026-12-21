@@ -47,7 +47,7 @@ export async function POST(request: Request) {
   if (!(USER_ROLES as readonly string[]).includes(role)) {
     return NextResponse.json({ ok: false, error: "Invalid role" }, { status: 400 });
   }
-  if (role === "admin" && auth.user.role !== "super_admin") {
+  if (role === "admin" && auth.user.role !== "admin") {
     return NextResponse.json(
       { ok: false, error: "Only Super Admin can create another Super Admin" },
       { status: 403 }
