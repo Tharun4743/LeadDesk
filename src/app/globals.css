@@ -1,27 +1,24 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
   color-scheme: light;
 }
 
-.dark {
-  color-scheme: dark;
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-10px) translateX(6px);
+  }
 }
 
 .leaddesk-canvas {
-  background-color: #f3f0ff;
+  background-color: #f8f6ff;
   background-image:
     radial-gradient(at 15% 0%, rgba(139, 92, 246, 0.14) 0px, transparent 50%),
-    radial-gradient(at 90% 10%, rgba(109, 40, 217, 0.1) 0px, transparent 45%);
-}
-
-.dark .leaddesk-canvas {
-  background-color: #0f0d1a;
-  background-image:
-    radial-gradient(at 15% 0%, rgba(139, 92, 246, 0.16) 0px, transparent 50%),
-    radial-gradient(at 90% 10%, rgba(109, 40, 217, 0.12) 0px, transparent 45%);
+    radial-gradient(at 90% 10%, rgba(167, 139, 250, 0.14) 0px, transparent 45%),
+    linear-gradient(180deg, #f8f6ff 0%, #f0ebff 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

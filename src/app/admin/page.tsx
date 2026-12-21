@@ -413,23 +413,13 @@ export default function AdminDashboardPage() {
     <div className="flex min-h-screen leaddesk-canvas text-zinc-900 dark:text-zinc-100 dark:text-zinc-100">
       {/* Sidebar */}
       <aside
-        className={`hidden flex-col border-r border-[#2A2550] bg-gradient-to-b from-[#17152F] to-[#1E1642] p-3 text-white transition-all md:flex ${
+        className={`hidden flex-col border-r border-[#E9E2F5] bg-white/85 p-3 text-[#252044] backdrop-blur-md transition-all md:flex ${
           sidebarCollapsed ? "w-16" : "w-64"
         }`}
       >
         <div className={`mb-5 flex items-center ${sidebarCollapsed ? "flex-col gap-2" : "justify-between px-2"}`}>
           <LeadDeskLogo showText={!sidebarCollapsed} />
           <div className="flex items-center gap-1">
-            {!sidebarCollapsed && (
-              <button
-                type="button"
-                onClick={() => setDark(!dark)}
-                aria-label="Toggle theme"
-                className="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-              >
-                {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-              </button>
-            )}
             <button
               type="button"
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
@@ -456,8 +446,8 @@ export default function AdminDashboardPage() {
                     }}
                     className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition ${
                       tab === item.id
-                        ? "bg-[#382274] text-white shadow-sm"
-                        : "text-[#A5A1C2] hover:bg-white/5 hover:text-white"
+                        ? "bg-[#EDE5FF] text-[#6D28D9] shadow-sm"
+                        : "text-[#77738F] hover:bg-[#F8F6FF] hover:text-[#252044]"
                     } ${sidebarCollapsed ? "justify-center" : ""}`}
                   >
                     {item.icon}
