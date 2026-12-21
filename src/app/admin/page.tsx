@@ -560,6 +560,15 @@ export default function AdminDashboardPage() {
                 >
                   <Bell className="h-4 w-4" />
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setDark(!dark)}
+                  aria-label="Toggle theme"
+                  title="Toggle Light/Dark Mode"
+                  className="rounded-xl border border-[#E8E3F5] bg-white p-2 text-[#77758F] shadow-sm transition hover:text-[#171638] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                >
+                  {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                </button>
               </div>
             </div>
         {/* Authenticated Skeleton Loading for stats-dependent tabs */}
