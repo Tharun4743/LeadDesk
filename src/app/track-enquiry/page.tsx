@@ -105,7 +105,7 @@ export default function TrackEnquiryPage() {
   }
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="flex min-h-[100dvh] flex-col bg-[#F5EFE6] text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
       <header className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex w-full items-center justify-between px-6 py-4">
           <LeadDeskLogo />

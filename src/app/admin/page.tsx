@@ -394,14 +394,14 @@ export default function AdminDashboardPage() {
 
   if (!me) {
     return (
-      <div className="flex min-h-[100dvh] items-center justify-center bg-zinc-50 dark:bg-zinc-950">
+      <div className="flex min-h-[100dvh] items-center justify-center bg-[#F5EFE6] dark:bg-zinc-950">
         <div className="h-6 w-6 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="flex min-h-screen bg-[#F5EFE6] text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
       {/* Sidebar */}
       <aside
         className={`hidden flex-col border-r border-zinc-200 bg-white p-3 transition-all md:flex dark:border-zinc-800 dark:bg-zinc-900 ${
@@ -579,7 +579,7 @@ export default function AdminDashboardPage() {
                       <div
                         key={l.id}
                         onClick={() => openLead(l.id)}
-                        className="flex cursor-pointer items-center justify-between py-2.5 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800/40"
+                        className="flex cursor-pointer items-center justify-between py-2.5 text-sm hover:bg-[#F5EFE6] dark:hover:bg-zinc-800/40"
                       >
                         <div>
                           <div className="font-medium">
@@ -712,7 +712,7 @@ export default function AdminDashboardPage() {
                     <tr
                       key={l.id}
                       onClick={() => openLead(l.id)}
-                      className="cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
+                      className="cursor-pointer hover:bg-[#F5EFE6] dark:hover:bg-zinc-800/50"
                     >
                       <td className="px-4 py-3 font-mono text-xs">{l.lead_number}</td>
                       <td className="px-4 py-3">
@@ -1183,7 +1183,7 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* Message */}
-              <div className="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-950">
+              <div className="rounded-lg bg-[#F5EFE6] p-3 dark:bg-zinc-950">
                 <div className="text-xs font-medium text-zinc-500">
                   {leadDetail.lead.service} • {leadDetail.lead.budget || "No budget"} • {leadDetail.lead.source}
                 </div>
