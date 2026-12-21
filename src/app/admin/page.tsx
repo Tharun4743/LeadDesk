@@ -413,6 +413,19 @@ export default function AdminDashboardPage() {
           <div className="flex items-center gap-1">
             <button
               type="button"
+              onClick={() => setTab("notifications")}
+              aria-label="Notifications"
+              title="Notifications"
+              className={`rounded-lg p-1.5 transition ${
+                tab === "notifications"
+                  ? "bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400"
+                  : "text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              }`}
+            >
+              <Bell className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
               onClick={() => setDark(!dark)}
               aria-label="Toggle theme"
               className="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"

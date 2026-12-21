@@ -175,12 +175,52 @@ export function ProfileSettingsPanel() {
             </nav>
           </aside>
 
-          <div>
+          <div className="space-y-6">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-indigo-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Account Role</div>
+                <div className="mt-1 font-mono text-sm font-bold uppercase text-indigo-600 dark:text-indigo-400">
+                  {profile.role}
+                </div>
+              </div>
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-emerald-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Active Sessions</div>
+                <div className="mt-1 text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                  {sessions.length} {sessions.length === 1 ? "device" : "devices"}
+                </div>
+              </div>
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-sky-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Telegram Alerts</div>
+                <div className="mt-1 text-sm font-bold text-sky-600 dark:text-sky-400">
+                  {telegram.connected ? "Connected" : "Not connected"}
+                </div>
+              </div>
+            </div>
 
         {tab === "profile" && (
           <form onSubmit={saveProfile} className="space-y-4 rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
             <div className="grid gap-4 sm:grid-cols-2">
-              <div>
+              <div className="space-y-6">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-indigo-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Account Role</div>
+                <div className="mt-1 font-mono text-sm font-bold uppercase text-indigo-600 dark:text-indigo-400">
+                  {profile.role}
+                </div>
+              </div>
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-emerald-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Active Sessions</div>
+                <div className="mt-1 text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                  {sessions.length} {sessions.length === 1 ? "device" : "devices"}
+                </div>
+              </div>
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-sky-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Telegram Alerts</div>
+                <div className="mt-1 text-sm font-bold text-sky-600 dark:text-sky-400">
+                  {telegram.connected ? "Connected" : "Not connected"}
+                </div>
+              </div>
+            </div>
                 <label className="mb-1 block text-xs font-medium text-zinc-500">Display Name</label>
                 <input
                   value={profile.display_name || ""}
@@ -189,7 +229,27 @@ export function ProfileSettingsPanel() {
                   className="w-full rounded-lg border border-zinc-300 bg-transparent px-3 py-2 text-sm dark:border-zinc-700"
                 />
               </div>
-              <div>
+              <div className="space-y-6">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-indigo-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Account Role</div>
+                <div className="mt-1 font-mono text-sm font-bold uppercase text-indigo-600 dark:text-indigo-400">
+                  {profile.role}
+                </div>
+              </div>
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-emerald-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Active Sessions</div>
+                <div className="mt-1 text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                  {sessions.length} {sessions.length === 1 ? "device" : "devices"}
+                </div>
+              </div>
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-sky-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Telegram Alerts</div>
+                <div className="mt-1 text-sm font-bold text-sky-600 dark:text-sky-400">
+                  {telegram.connected ? "Connected" : "Not connected"}
+                </div>
+              </div>
+            </div>
                 <label className="mb-1 block text-xs font-medium text-zinc-500">Phone</label>
                 <input
                   value={profile.phone || ""}
@@ -198,7 +258,27 @@ export function ProfileSettingsPanel() {
                   className="w-full rounded-lg border border-zinc-300 bg-transparent px-3 py-2 text-sm dark:border-zinc-700"
                 />
               </div>
-              <div>
+              <div className="space-y-6">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-indigo-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Account Role</div>
+                <div className="mt-1 font-mono text-sm font-bold uppercase text-indigo-600 dark:text-indigo-400">
+                  {profile.role}
+                </div>
+              </div>
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-emerald-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Active Sessions</div>
+                <div className="mt-1 text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                  {sessions.length} {sessions.length === 1 ? "device" : "devices"}
+                </div>
+              </div>
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-sky-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Telegram Alerts</div>
+                <div className="mt-1 text-sm font-bold text-sky-600 dark:text-sky-400">
+                  {telegram.connected ? "Connected" : "Not connected"}
+                </div>
+              </div>
+            </div>
                 <label className="mb-1 block text-xs font-medium text-zinc-500">City</label>
                 <input
                   value={profile.city || ""}
@@ -207,7 +287,27 @@ export function ProfileSettingsPanel() {
                   className="w-full rounded-lg border border-zinc-300 bg-transparent px-3 py-2 text-sm dark:border-zinc-700"
                 />
               </div>
-              <div>
+              <div className="space-y-6">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-indigo-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Account Role</div>
+                <div className="mt-1 font-mono text-sm font-bold uppercase text-indigo-600 dark:text-indigo-400">
+                  {profile.role}
+                </div>
+              </div>
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-emerald-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Active Sessions</div>
+                <div className="mt-1 text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                  {sessions.length} {sessions.length === 1 ? "device" : "devices"}
+                </div>
+              </div>
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-sky-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Telegram Alerts</div>
+                <div className="mt-1 text-sm font-bold text-sky-600 dark:text-sky-400">
+                  {telegram.connected ? "Connected" : "Not connected"}
+                </div>
+              </div>
+            </div>
                 <label className="mb-1 block text-xs font-medium text-zinc-500">Country</label>
                 <input
                   value={profile.country || ""}
@@ -217,7 +317,27 @@ export function ProfileSettingsPanel() {
                 />
               </div>
             </div>
-            <div>
+            <div className="space-y-6">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-indigo-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Account Role</div>
+                <div className="mt-1 font-mono text-sm font-bold uppercase text-indigo-600 dark:text-indigo-400">
+                  {profile.role}
+                </div>
+              </div>
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-emerald-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Active Sessions</div>
+                <div className="mt-1 text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                  {sessions.length} {sessions.length === 1 ? "device" : "devices"}
+                </div>
+              </div>
+              <div className="rounded-xl border border-zinc-200 border-l-4 border-l-sky-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="text-xs font-medium uppercase text-zinc-500">Telegram Alerts</div>
+                <div className="mt-1 text-sm font-bold text-sky-600 dark:text-sky-400">
+                  {telegram.connected ? "Connected" : "Not connected"}
+                </div>
+              </div>
+            </div>
               <label className="mb-1 block text-xs font-medium text-zinc-500">Bio</label>
               <textarea
                 rows={3}
