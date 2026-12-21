@@ -546,9 +546,10 @@ export default function AdminDashboardPage() {
                 <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#77758F]" />
                 <input
                   type="text"
-                  value={search}
+                  value={q}
                   onChange={(e) => {
-                    setSearch(e.target.value);
+                    setQ(e.target.value);
+                    setPage(1);
                     if (tab !== "leads") setTab("leads");
                   }}
                   placeholder="Search leads, emails, or phone..."
