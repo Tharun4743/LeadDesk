@@ -118,7 +118,7 @@ export default function TrackEnquiryPage() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
+      <main className="mx-auto flex w-full flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
         <div className="mb-6 flex items-center gap-2 text-xs font-medium text-[#6B6490]">
           <span className={`rounded-full px-3 py-1 ${step === "request" ? "bg-[#7C3AED] text-white" : "bg-white/90 text-[#6B6490] border border-[#E9E2F5]"}`}>
             1. Verify
