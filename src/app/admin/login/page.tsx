@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
+import { AmbientBackground } from "@/components/AmbientBackground";
 import { LeadDeskLogo } from "@/components/LeadDeskLogo";
 import {
   ShieldCheck,
@@ -207,17 +208,38 @@ export default function AdminLoginPage() {
       : "Reset Password";
 
   return (
-    <div className="leaddesk-canvas flex min-h-[100dvh] items-center justify-center px-4 py-8 text-[#171638] dark:text-zinc-100">
-      <div className="w-full max-w-md rounded-2xl border border-[#E8E3F5] bg-white p-8 shadow-[0_10px_40px_-15px_rgba(109,40,217,0.14)] dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3">
-            <LeadDeskLogo />
+    <AmbientBackground>
+      <div className="ld-auth-container">
+        <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-[#E9E2F5] bg-white shadow-[0_20px_60px_-15px_rgba(109,40,217,0.2)] lg:grid-cols-2">
+          <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#4F46E5] via-[#6D28D9] to-[#7C3AED] p-10 text-white lg:flex">
+            <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/15" />
+            <div className="pointer-events-none absolute -right-12 -top-12 h-96 w-96 rounded-full border border-white/10" />
+            <div className="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-xl font-bold backdrop-blur-sm">
+              L
+            </div>
+            <div className="relative z-10 space-y-4">
+              <h2 className="text-4xl font-bold leading-tight tracking-tight">
+                Hello<br />LeadDesk!
+              </h2>
+              <p className="max-w-sm text-sm leading-relaxed text-indigo-100">
+                Capture, track, manage, and convert customer enquiries. Stay productive with automated workflows and real-time insights.
+              </p>
+            </div>
+            <div className="relative z-10 text-xs text-indigo-200">
+              &copy; {new Date().getFullYear()} LeadDesk. All rights reserved.
+            </div>
           </div>
-          {mode !== "login" && (
-            <h1 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-              {title}
-            </h1>
-          )}
+
+          <div className="p-8 sm:p-10">
+            <div className="mb-6 flex flex-col items-start">
+              <div className="mb-4">
+                <LeadDeskLogo />
+              </div>
+              {mode !== "login" && (
+                <h1 className="text-2xl font-bold tracking-tight text-[#252044]">
+                  {title}
+                </h1>
+              )}
           <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">
             {mode === "login"
               ? "Sign in to manage leads, customers, and deals."
@@ -638,12 +660,14 @@ export default function AdminLoginPage() {
         <div className="mt-6 text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+            className="inline-flex items-center gap-1 text-xs text-[#6B6490] hover:text-[#252044]"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Public Enquiry Form
           </Link>
         </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </AmbientBackground>
   );
 }
