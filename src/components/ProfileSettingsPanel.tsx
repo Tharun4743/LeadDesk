@@ -31,7 +31,7 @@ export function ProfileSettingsPanel() {
         fetch("/api/notification-preferences"),
       ]);
       if (pRes.status === 401) {
-        router.push("/admin/login");
+        router.push("/login");
         return;
       }
       const pData = await pRes.json();
@@ -288,7 +288,7 @@ export function ProfileSettingsPanel() {
                   type="button"
                   onClick={async () => {
                     await fetch("/api/auth/logout-all", { method: "POST" });
-                    router.push("/admin/login");
+                    router.push("/login");
                   }}
                   className="text-xs font-medium text-red-600 hover:underline"
                 >
