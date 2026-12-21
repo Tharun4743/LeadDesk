@@ -138,38 +138,53 @@ export default function ProfilePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 py-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold">{profile.name}</h1>
-            <p className="text-sm text-zinc-500">
-              {profile.email} • <span className="font-mono uppercase">{profile.role}</span>
-            </p>
-          </div>
-        </div>
-
+      <main className="mx-auto max-w-6xl px-6 py-8">
         {msg && <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-700">{msg}</div>}
         {err && <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-700">{err}</div>}
 
-        <div className="mb-6 flex flex-wrap gap-2 border-b border-zinc-200 pb-3 dark:border-zinc-800">
-          {[
-            { id: "profile", label: "My Profile", icon: <User className="h-4 w-4" /> },
-            { id: "security", label: "Security & Sessions", icon: <Shield className="h-4 w-4" /> },
-            { id: "notifications", label: "Notifications", icon: <Bell className="h-4 w-4" /> },
-            { id: "integrations", label: "Connected Apps", icon: <Link2 className="h-4 w-4" /> },
-          ].map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTab(t.id as Tab)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ${
-                tab === t.id ? "bg-indigo-600 text-white" : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
-              }`}
-            >
-              {t.icon} {t.label}
-            </button>
-          ))}
-        </div>
+        <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
+          <aside className="space-y-4">
+            <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-base font-bold text-white">
+                  {(profile.name || "U").charAt(0).toUpperCase()}
+                </div>
+                <div className="min-w-0">
+                  <h1 className="truncate text-base font-bold">{profile.name}</h1>
+                  <p className="truncate text-xs text-zinc-500">{profile.email}</p>
+                </div>
+              </div>
+              <div className="mt-3">
+                <span className="inline-block rounded-full bg-indigo-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                  {profile.role}
+                </span>
+              </div>
+            </div>
+
+            <nav className="space-y-1 rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+              {[
+                { id: "profile", label: "My Profile", icon: <User className="h-4 w-4 text-indigo-500" /> },
+                { id: "security", label: "Security & Sessions", icon: <Shield className="h-4 w-4 text-emerald-500" /> },
+                { id: "notifications", label: "Notifications", icon: <Bell className="h-4 w-4 text-rose-500" /> },
+                { id: "integrations", label: "Connected Apps", icon: <Link2 className="h-4 w-4 text-sky-500" /> },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setTab(t.id as Tab)}
+                  className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition ${
+                    tab === t.id
+                      ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
+                      : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                  }`}
+                >
+                  {t.icon} {t.label}
+                </button>
+              ))}
+            </nav>
+          </aside>
+
+          <div>
 
         {tab === "profile" && (
           <form onSubmit={saveProfile} className="space-y-4 rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
@@ -345,6 +360,8 @@ export default function ProfilePage() {
             )}
           </div>
         )}
+          </div>
+        </div>
       </main>
     </div>
   );
