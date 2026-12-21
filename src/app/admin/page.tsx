@@ -991,9 +991,9 @@ export default function AdminDashboardPage() {
                 Signed-in Account
               </h2>
               <div className="mt-3 space-y-1 text-sm text-zinc-600 dark:text-zinc-400">
-                <p><span className="font-medium text-zinc-900 dark:text-zinc-100">Name:</span> {user.name}</p>
-                <p><span className="font-medium text-zinc-900 dark:text-zinc-100">Email:</span> {user.email}</p>
-                <p><span className="font-medium text-zinc-900 dark:text-zinc-100">Role:</span> <span className="font-mono uppercase">{user.role}</span></p>
+                <p><span className="font-medium text-zinc-900 dark:text-zinc-100">Name:</span> {me.name}</p>
+                <p><span className="font-medium text-zinc-900 dark:text-zinc-100">Email:</span> {me.email}</p>
+                <p><span className="font-medium text-zinc-900 dark:text-zinc-100">Role:</span> <span className="font-mono uppercase">{me.role}</span></p>
               </div>
             </div>
           </div>
