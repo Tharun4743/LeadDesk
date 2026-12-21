@@ -110,12 +110,16 @@ export default function PublicEnquiryPage() {
 
       <main className="mx-auto max-w-[960px] px-4 py-12">
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Request a Quote or Consultation
+          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#E8E3F5] bg-white/90 px-3 py-1 text-xs font-semibold text-[#6D28D9] shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-violet-400">
+            Let&apos;s Build Together
+          </div>
+          <h1 className="text-3xl font-bold tracking-tight text-[#171638] sm:text-4xl dark:text-zinc-100">
+            Request a <span className="text-[#6D28D9] dark:text-violet-400">Quote</span> or Consultation
           </h1>
-          <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 text-[#77758F] dark:text-zinc-400">
             Tell us about your project. Our team responds within 1 business day.
           </p>
+          <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6]" />
         </div>
 
         {success ? (
@@ -304,7 +308,13 @@ export default function PublicEnquiryPage() {
           </form>
         )}
 
-        <div className="mt-6 text-center text-sm text-zinc-600 dark:text-zinc-400">
+        <div className="mt-6 flex items-center justify-center gap-3 text-xs text-[#77758F] dark:text-zinc-400">
+          <span className="h-px w-12 bg-[#E8E3F5] dark:bg-zinc-800" />
+          <span>Your information is secure and will be kept confidential.</span>
+          <span className="h-px w-12 bg-[#E8E3F5] dark:bg-zinc-800" />
+        </div>
+
+        <div className="mt-4 text-center text-sm text-zinc-600 dark:text-zinc-400">
           Already submitted an enquiry?{" "}
           <Link
             href="/track-enquiry"
