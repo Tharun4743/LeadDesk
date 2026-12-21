@@ -1,14 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
 import { requireAuth } from "@/lib/adminGuard";
-
-function escapeCsv(val: unknown): string {
-  const s = String(val ?? "");
-  if (s.includes(",") || s.includes('"') || s.includes("\n")) {
-    return `"${s.replace(/"/g, '""')}"`;
-  }
-  return s;
-}
+import { escapeCsvSafe } from "@/lib/csv";
 
 export async function GET() {
   const auth = await requireAuth(["admin", "sales_executive"]);
@@ -57,7 +50,7 @@ export async function GET() {
           r.country,
           r.created_at,
         ]
-          .map(escapeCsv)
+          .map(escapeCsvSafe)
           .join(",")
       );
     }

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
-import { hashToken, signSessionToken } from "@/lib/auth";
+import { hashOtp, signSessionToken } from "@/lib/auth";
 import { checkRateLimitPersistent } from "@/lib/rateLimit";
 import { getClientIp } from "@/lib/audit";
 
@@ -28,7 +28,7 @@ export async function POST(request: Request) {
 
   try {
     const sql = getSql();
-    const otpHash = hashToken(code);
+    const otpHash = hashOtp(code);
     const rows = await sql`
       SELECT o.id AS otp_id, l.id AS lead_id, l.lead_number, l.email
       FROM enquiry_tracking_otps o
@@ -94,7 +94,7 @@ export async function POST(request: Request) {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
-      path: "/",
+      path: "/api/tracking",
       maxAge: 60 * 60 * 2, // 2 hours
     });
     return response;

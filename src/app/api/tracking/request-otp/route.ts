@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
-import { hashToken } from "@/lib/auth";
+import { hashOtp } from "@/lib/auth";
 import { sendBrevoEmail } from "@/lib/brevo";
 import { checkRateLimitPersistent } from "@/lib/rateLimit";
 import { getClientIp } from "@/lib/audit";
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
 
     const lead = leads[0] as { id: string; customer_name: string; email: string; lead_number: string };
     const code = String(crypto.randomInt(100000, 999999));
-    const otpHash = hashToken(code);
+    const otpHash = hashOtp(code);
 
     await sql`
       INSERT INTO enquiry_tracking_otps (lead_id, email, otp_hash, expires_at)

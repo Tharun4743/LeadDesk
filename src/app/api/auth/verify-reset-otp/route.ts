@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
+import { hashOtp } from "@/lib/auth";
 import { checkRateLimitPersistent } from "@/lib/rateLimit";
 import { getClientIp } from "@/lib/audit";
 
@@ -28,7 +29,7 @@ export async function POST(request: Request) {
 
   try {
     const sql = getSql();
-    const tokenHash = crypto.createHash("sha256").update(code).digest("hex");
+    const tokenHash = hashOtp(code);
 
     const rows = await sql`
       SELECT prt.id

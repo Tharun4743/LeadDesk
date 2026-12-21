@@ -1,7 +1,8 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
-import { hashPassword, validatePasswordStrength } from "@/lib/auth";
+import { hashOtp, hashPassword, validatePasswordStrength } from "@/lib/auth";
+import { getSecuritySettings } from "@/lib/securitySettings";
 import { checkRateLimitPersistent } from "@/lib/rateLimit";
 import { getClientIp } from "@/lib/audit";
 
@@ -21,7 +22,8 @@ export async function POST(request: Request) {
   const code = typeof body.code === "string" ? body.code.trim() : "";
   const newPassword = typeof body.newPassword === "string" ? body.newPassword : "";
 
-  const policyErr = validatePasswordStrength(newPassword);
+  const secSettings = await getSecuritySettings();
+  const policyErr = validatePasswordStrength(newPassword, secSettings.min_password_length);
   if (!email || !code || policyErr) {
     return NextResponse.json(
       { ok: false, error: policyErr || "Email, 6-digit code, and strong new password are required" },
@@ -31,7 +33,7 @@ export async function POST(request: Request) {
 
   try {
     const sql = getSql();
-    const tokenHash = crypto.createHash("sha256").update(code).digest("hex");
+    const tokenHash = hashOtp(code);
 
     const rows = await sql`
       SELECT prt.id AS token_id, u.id AS user_id

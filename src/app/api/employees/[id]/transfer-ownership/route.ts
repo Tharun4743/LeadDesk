@@ -21,6 +21,18 @@ export async function POST(request: Request, context: RouteContext) {
 
   try {
     const sql = getSql();
+    if (toUserId) {
+      const targetRows = await sql`
+        SELECT id FROM users WHERE id = ${toUserId} AND is_active = TRUE LIMIT 1
+      `;
+      if (targetRows.length === 0) {
+        return NextResponse.json(
+          { ok: false, error: "Target user not found or inactive" },
+          { status: 400 }
+        );
+      }
+    }
+
     await sql`UPDATE leads SET assigned_to = ${toUserId}, updated_at = NOW() WHERE assigned_to = ${fromUserId}`;
     await sql`UPDATE customers SET assigned_to = ${toUserId}, updated_at = NOW() WHERE assigned_to = ${fromUserId}`;
     await sql`UPDATE deals SET owner_id = ${toUserId}, updated_at = NOW() WHERE owner_id = ${fromUserId}`;

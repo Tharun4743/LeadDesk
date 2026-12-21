@@ -98,6 +98,18 @@ export async function POST(request: Request) {
       ? String(body.priority)
       : "MEDIUM";
 
+    let ownerId = auth.user.userId;
+    if (auth.user.role === "admin" && typeof body.owner_id === "string" && body.owner_id.trim()) {
+      const requestedOwner = body.owner_id.trim();
+      const ownerRows = await sql`
+        SELECT id FROM users WHERE id = ${requestedOwner} AND is_active = TRUE LIMIT 1
+      `;
+      if (ownerRows.length === 0) {
+        return NextResponse.json({ ok: false, error: "Invalid or inactive deal owner" }, { status: 400 });
+      }
+      ownerId = requestedOwner;
+    }
+
     const inserted = await sql`
       INSERT INTO deals (
         title, customer_id, company_id, lead_id, pipeline_id, stage_id,
@@ -114,7 +126,7 @@ export async function POST(request: Request) {
         ${currency},
         ${Math.min(100, Math.max(0, probability))},
         ${typeof body.expected_close_date === "string" && body.expected_close_date ? body.expected_close_date : null},
-        ${typeof body.owner_id === "string" && body.owner_id ? body.owner_id : auth.user.userId},
+        ${ownerId},
         ${priority},
         ${String(body.description || "").trim().slice(0, 3000)},
         ${auth.user.userId}

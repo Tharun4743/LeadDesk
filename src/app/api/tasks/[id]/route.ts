@@ -57,11 +57,30 @@ export async function PATCH(request: Request, context: RouteContext) {
       return NextResponse.json({ ok: false, error: "Forbidden" }, { status: 403 });
     }
 
+    const ALLOWED_STATUSES = ["PENDING", "IN_PROGRESS", "COMPLETED", "CANCELLED"];
+    const ALLOWED_PRIORITIES = ["LOW", "MEDIUM", "HIGH", "URGENT"];
+    let nextStatus = existing.status;
+    if (body.status !== undefined) {
+      const s = String(body.status).toUpperCase();
+      if (!ALLOWED_STATUSES.includes(s)) {
+        return NextResponse.json({ ok: false, error: "Invalid task status" }, { status: 400 });
+      }
+      nextStatus = s;
+    }
+    let nextPriority = existing.priority;
+    if (body.priority !== undefined) {
+      const p = String(body.priority).toUpperCase();
+      if (!ALLOWED_PRIORITIES.includes(p)) {
+        return NextResponse.json({ ok: false, error: "Invalid task priority" }, { status: 400 });
+      }
+      nextPriority = p;
+    }
+
     const updated = await sql`
       UPDATE tasks
-      SET title = ${typeof body.title === "string" ? body.title.trim() : existing.title},
-          status = ${typeof body.status === "string" ? body.status : existing.status},
-          priority = ${typeof body.priority === "string" ? body.priority : existing.priority},
+      SET title = ${typeof body.title === "string" ? body.title.trim().slice(0, 160) : existing.title},
+          status = ${nextStatus},
+          priority = ${nextPriority},
           updated_at = NOW()
       WHERE id = ${id}
       RETURNING *

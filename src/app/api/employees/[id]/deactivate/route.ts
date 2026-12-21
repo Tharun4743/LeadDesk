@@ -18,16 +18,20 @@ export async function POST(request: Request, context: RouteContext) {
     }
     const target = targetRows[0] as { id: string; role: string; is_active: boolean };
 
+    if (target.id === auth.user.userId) {
+      return NextResponse.json(
+        { ok: false, error: "You cannot deactivate your own account" },
+        { status: 400 }
+      );
+    }
+
     if (target.role === "admin") {
-      if (auth.user.role !== "admin") {
-        return NextResponse.json({ ok: false, error: "Admin cannot deactivate Super Admin" }, { status: 403 });
-      }
-      const activeSupers = await sql`
-        SELECT COUNT(*)::int AS count FROM users WHERE role = 'super_admin' AND is_active = TRUE
+      const activeAdmins = await sql`
+        SELECT COUNT(*)::int AS count FROM users WHERE role = 'admin' AND is_active = TRUE
       `;
-      if ((activeSupers[0]?.count ?? 0) <= 1 && target.is_active) {
+      if ((activeAdmins[0]?.count ?? 0) <= 1 && target.is_active) {
         return NextResponse.json(
-          { ok: false, error: "Cannot deactivate the last active Super Admin" },
+          { ok: false, error: "Cannot deactivate the last active admin" },
           { status: 400 }
         );
       }

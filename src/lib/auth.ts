@@ -19,8 +19,13 @@ export function hashToken(raw: string): string {
   return crypto.createHash("sha256").update(raw).digest("hex");
 }
 
-export function validatePasswordStrength(password: string): string | null {
-  if (password.length < 8) return "Password must be at least 8 characters.";
+export function hashOtp(code: string): string {
+  return crypto.createHmac("sha256", getSessionSecret()).update(code).digest("hex");
+}
+
+export function validatePasswordStrength(password: string, minLength = 8): string | null {
+  const effectiveMin = Math.max(8, minLength);
+  if (password.length < effectiveMin) return `Password must be at least ${effectiveMin} characters.`;
   if (!/[A-Z]/.test(password)) return "Password must include an uppercase letter.";
   if (!/[a-z]/.test(password)) return "Password must include a lowercase letter.";
   if (!/[0-9]/.test(password)) return "Password must include a number.";

@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
+import { hashOtp } from "@/lib/auth";
 import { sendBrevoEmail } from "@/lib/brevo";
 import { checkRateLimitPersistent } from "@/lib/rateLimit";
 import { getClientIp } from "@/lib/audit";
@@ -49,7 +50,7 @@ export async function POST(request: Request) {
 
     // Generate 6-digit OTP
     const code = String(crypto.randomInt(100000, 999999));
-    const tokenHash = crypto.createHash("sha256").update(code).digest("hex");
+    const tokenHash = hashOtp(code);
 
     await sql`
       INSERT INTO password_reset_tokens (user_id, token_hash, expires_at)

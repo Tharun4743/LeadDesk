@@ -62,7 +62,7 @@ export async function POST(request: Request) {
     const sql = getSql();
     const inserted = await sql`
       INSERT INTO calendar_events (title, event_type, start_at, end_at, user_id, notes)
-      VALUES (${title}, ${(body.event_type || "meeting").slice(0, 32)}, ${start.toISOString()}, ${end.toISOString()}, ${auth.user.userId}, ${(body.notes || "").trim()})
+      VALUES (${title}, ${(body.event_type || "meeting").slice(0, 32)}, ${start.toISOString()}, ${end.toISOString()}, ${auth.user.userId}, ${(body.notes || "").trim().slice(0, 2000)})
       RETURNING *
     `;
     return NextResponse.json({ ok: true, event: inserted[0] }, { status: 201 });

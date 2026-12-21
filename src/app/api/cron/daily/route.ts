@@ -93,6 +93,14 @@ export async function GET(request: Request) {
 
     const webhookRetry = await retryPendingWebhooks();
 
+    // Purge expired rate-limit & processed Telegram update records to prevent unbounded growth
+    await sql`DELETE FROM rate_limit_records WHERE created_at < NOW() - INTERVAL '2 hours'`.catch((err) => {
+      console.error("[cron/daily] rate_limit_records purge failed:", err);
+    });
+    await sql`DELETE FROM telegram_processed_updates WHERE processed_at < NOW() - INTERVAL '7 days'`.catch((err) => {
+      console.error("[cron/daily] telegram_processed_updates purge failed:", err);
+    });
+
     const yesterday = new Date(Date.now() + 5.5 * 3600 * 1000 - 86400 * 1000)
       .toISOString()
       .slice(0, 10);

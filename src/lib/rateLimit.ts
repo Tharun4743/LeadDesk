@@ -70,29 +70,32 @@ export function resetRateLimits(): void {
 }
 
 /**
- * Persistent Neon PostgreSQL rate limiter (5 requests per rolling hour).
+ * Persistent Neon PostgreSQL rate limiter (default 5 requests per rolling hour).
  */
 export async function checkRateLimitPersistent(
-  key: string
+  key: string,
+  maxAttempts: number = RATE_LIMIT_MAX
 ): Promise<{ allowed: boolean; resetAt: number }> {
   const keyHash = crypto.createHash("sha256").update(key).digest("hex");
   const resetAt = Date.now() + RATE_LIMIT_WINDOW_MS;
+  const limit = Math.max(1, maxAttempts);
 
   try {
     const sql = getSql();
-    const rows = await sql`
-      SELECT COUNT(*)::int AS count
-      FROM rate_limit_records
-      WHERE key_hash = ${keyHash}
-        AND created_at >= NOW() - INTERVAL '1 hour'
+    const inserted = await sql`
+      INSERT INTO rate_limit_records (key_hash)
+      SELECT ${keyHash}
+      WHERE (
+        SELECT COUNT(*)::int
+        FROM rate_limit_records
+        WHERE key_hash = ${keyHash}
+          AND created_at >= NOW() - INTERVAL '1 hour'
+      ) < ${limit}
+      RETURNING id
     `;
-    const count = rows[0]?.count ?? 0;
-    if (count >= RATE_LIMIT_MAX) {
-      return { allowed: false, resetAt };
-    }
-    await sql`INSERT INTO rate_limit_records (key_hash) VALUES (${keyHash})`;
-    return { allowed: true, resetAt };
-  } catch {
+    return { allowed: inserted.length > 0, resetAt };
+  } catch (err) {
+    console.error("[rateLimit] Persistent rate limit DB error, falling back to in-memory:", err);
     return checkRateLimit(key);
   }
 }

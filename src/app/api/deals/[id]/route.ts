@@ -66,12 +66,22 @@ export async function PATCH(request: Request, context: RouteContext) {
       return NextResponse.json({ ok: false, error: "Forbidden" }, { status: 403 });
     }
 
+    const ALLOWED_PRIORITIES = ["LOW", "MEDIUM", "HIGH", "URGENT"];
+    let nextPriority = existing.priority;
+    if (body.priority !== undefined) {
+      const p = String(body.priority).toUpperCase();
+      if (!ALLOWED_PRIORITIES.includes(p)) {
+        return NextResponse.json({ ok: false, error: "Invalid priority value" }, { status: 400 });
+      }
+      nextPriority = p;
+    }
+
     const updated = await sql`
       UPDATE deals
-      SET title = ${typeof body.title === "string" ? body.title.trim() : existing.title},
+      SET title = ${typeof body.title === "string" ? body.title.trim().slice(0, 160) : existing.title},
           amount = ${typeof body.amount === "number" ? Math.max(0, body.amount) : existing.amount},
           probability = ${typeof body.probability === "number" ? Math.min(100, Math.max(0, body.probability)) : existing.probability},
-          priority = ${typeof body.priority === "string" ? body.priority : existing.priority},
+          priority = ${nextPriority},
           updated_at = NOW()
       WHERE id = ${id}
       RETURNING *

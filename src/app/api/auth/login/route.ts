@@ -3,12 +3,14 @@ import { NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
 import { verifyPassword, signSessionToken, hashToken } from "@/lib/auth";
 import { SESSION_COOKIE_NAME, type UserRole } from "@/lib/constants";
-import { checkRateLimit } from "@/lib/rateLimit";
+import { checkRateLimitPersistent } from "@/lib/rateLimit";
+import { getSecuritySettings } from "@/lib/securitySettings";
 import { getClientIp, recordAuditLog } from "@/lib/audit";
 
 export async function POST(request: Request) {
   const ip = getClientIp(request);
-  const limit = checkRateLimit(`login:${ip}`);
+  const secSettings = await getSecuritySettings();
+  const limit = await checkRateLimitPersistent(`login:${ip}`, secSettings.max_login_attempts);
   if (!limit.allowed) {
     return NextResponse.json(
       { ok: false, error: "Too many login attempts. Please try again later." },
@@ -84,7 +86,8 @@ export async function POST(request: Request) {
 
     const sid = crypto.randomBytes(32).toString("hex");
     const sidHash = hashToken(sid);
-    const maxAge = rememberMe ? 60 * 60 * 24 * 30 : 60 * 60 * 24;
+    const defaultTtlSeconds = secSettings.session_ttl_hours * 3600;
+    const maxAge = rememberMe ? 60 * 60 * 24 * 30 : defaultTtlSeconds;
     const expiresAt = new Date(Date.now() + maxAge * 1000).toISOString();
 
     await sql`
@@ -108,7 +111,8 @@ export async function POST(request: Request) {
         name: user.name,
         role: user.role,
       },
-      rememberMe
+      rememberMe,
+      rememberMe ? undefined : defaultTtlSeconds
     );
 
     const response = NextResponse.json({

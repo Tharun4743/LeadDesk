@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
 import { hashPassword, validatePasswordStrength } from "@/lib/auth";
+import { getSecuritySettings } from "@/lib/securitySettings";
 import { checkRateLimitPersistent } from "@/lib/rateLimit";
 
 export async function POST(request: NextRequest) {
@@ -31,7 +32,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: "Valid email address is required" }, { status: 400 });
   }
 
-  const strengthErr = validatePasswordStrength(password);
+  const secSettings = await getSecuritySettings();
+  const strengthErr = validatePasswordStrength(password, secSettings.min_password_length);
   if (strengthErr) {
     return NextResponse.json({ ok: false, error: strengthErr }, { status: 400 });
   }

@@ -8,7 +8,7 @@ export async function DELETE() {
   res.cookies.set("leaddesk_tracking_session", "", {
     httpOnly: true,
     sameSite: "lax",
-    path: "/",
+    path: "/api/tracking",
     maxAge: 0,
   });
   return res;

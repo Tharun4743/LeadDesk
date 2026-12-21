@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
 import { requireAuth } from "@/lib/adminGuard";
 import { hashPassword, hashToken, validatePasswordStrength, verifyPassword } from "@/lib/auth";
+import { getSecuritySettings } from "@/lib/securitySettings";
 import { getClientIp, recordAuditLog } from "@/lib/audit";
 
 export async function POST(request: Request) {
@@ -18,7 +19,8 @@ export async function POST(request: Request) {
   const currentPassword = body.currentPassword || "";
   const newPassword = body.newPassword || "";
 
-  const policyError = validatePasswordStrength(newPassword);
+  const secSettings = await getSecuritySettings();
+  const policyError = validatePasswordStrength(newPassword, secSettings.min_password_length);
   if (policyError) {
     return NextResponse.json({ ok: false, error: policyError }, { status: 400 });
   }

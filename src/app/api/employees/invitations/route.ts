@@ -6,10 +6,19 @@ import { hashToken } from "@/lib/auth";
 import { sendBrevoEmail } from "@/lib/brevo";
 import { USER_ROLES } from "@/lib/constants";
 import { getClientIp, recordAuditLog } from "@/lib/audit";
+import { checkRateLimitPersistent } from "@/lib/rateLimit";
 
 export async function GET() {
   const auth = await requireAuth(["admin"]);
   if (!auth.ok) return auth.response;
+
+  const limit = await checkRateLimitPersistent(`invite:${auth.user.userId}`, 20);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many invitations sent. Please try again later." },
+      { status: 429 }
+    );
+  }
 
   try {
     const sql = getSql();
@@ -29,6 +38,14 @@ export async function GET() {
 export async function POST(request: Request) {
   const auth = await requireAuth(["admin"]);
   if (!auth.ok) return auth.response;
+
+  const limit = await checkRateLimitPersistent(`invite:${auth.user.userId}`, 20);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many invitations sent. Please try again later." },
+      { status: 429 }
+    );
+  }
 
   let body: { name?: string; email?: string; role?: string; team_id?: string };
   try {
@@ -53,6 +70,16 @@ export async function POST(request: Request) {
 
   try {
     const sql = getSql();
+    const existingUsers = await sql`
+      SELECT id FROM users WHERE LOWER(email) = LOWER(${email}) LIMIT 1
+    `;
+    if (existingUsers.length > 0) {
+      return NextResponse.json(
+        { ok: false, error: "A user with this email already exists" },
+        { status: 409 }
+      );
+    }
+
     const rawToken = crypto.randomBytes(24).toString("hex");
     const tokenHash = hashToken(rawToken);
 

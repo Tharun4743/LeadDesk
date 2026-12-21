@@ -3,10 +3,19 @@ import { getSql } from "@/lib/neon";
 import { requireAuth } from "@/lib/adminGuard";
 import { sendBrevoEmail } from "@/lib/brevo";
 import { renderEmailTemplate } from "@/lib/templates";
+import { checkRateLimitPersistent } from "@/lib/rateLimit";
 
 export async function POST(request: Request) {
   const auth = await requireAuth(["admin", "sales_manager", "sales_executive"]);
   if (!auth.ok) return auth.response;
+
+  const limit = await checkRateLimitPersistent(`email:${auth.user.userId}`, 30);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Email rate limit exceeded. Please try again later." },
+      { status: 429 }
+    );
+  }
 
   let body: {
     toEmail?: string;
@@ -29,7 +38,7 @@ export async function POST(request: Request) {
   const toName = (body.toName || "Customer").trim();
   const isPromotional = Boolean(body.is_promotional);
 
-  if (!toEmail.includes("@") || !body.subject || !body.bodyHtml) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(toEmail) || !body.subject || !body.bodyHtml) {
     return NextResponse.json(
       { ok: false, error: "Recipient email, subject, and bodyHtml are required" },
       { status: 400 }
