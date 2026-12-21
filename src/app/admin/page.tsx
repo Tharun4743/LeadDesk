@@ -443,15 +443,10 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <nav className="flex-1 space-y-4 overflow-y-auto">
+        <nav className="flex-1 space-y-1 overflow-y-auto">
           {visibleNavGroups.map((group) => (
             <div key={group.group}>
-              {!sidebarCollapsed && (
-                <div className="mb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-                  {group.group}
-                </div>
-              )}
-              <div className="space-y-0.5">
+              <div className="space-y-1">
                 {group.items.map((item) => (
                   <button
                     key={item.id}
