@@ -353,7 +353,6 @@ export default function AdminDashboardPage() {
       group: "Productivity",
       items: [
         { id: "calendar", label: "Follow-ups & Calendar", icon: <Calendar className="h-4 w-4 shrink-0 text-violet-500 dark:text-violet-400" /> },
-        { id: "notifications", label: "Notifications", icon: <Bell className="h-4 w-4 shrink-0 text-rose-500 dark:text-rose-400" /> },
       ],
     },
     {
@@ -503,6 +502,19 @@ export default function AdminDashboardPage() {
                 </option>
               ))}
             </select>
+            <button
+              type="button"
+              onClick={() => setTab("notifications")}
+              aria-label="Notifications"
+              title="Notifications"
+              className={`rounded-lg p-1.5 transition ${
+                tab === "notifications"
+                  ? "bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400"
+                  : "text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              }`}
+            >
+              <Bell className="h-4 w-4" />
+            </button>
             <button
               type="button"
               onClick={() => setDark(!dark)}
@@ -965,13 +977,25 @@ export default function AdminDashboardPage() {
                 <Bell className="h-6 w-6 text-rose-500 dark:text-rose-400" />
                 Notification Center
               </h1>
-              <button
-                type="button"
-                onClick={handleTestTelegram}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700"
-              >
-                <Send className="h-4 w-4" /> Test Telegram
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await fetch("/api/notifications/read-all", { method: "POST" }).catch(() => {});
+                    setTestResult("All notifications marked as read.");
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                >
+                  <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Mark all as read
+                </button>
+                <button
+                  type="button"
+                  onClick={handleTestTelegram}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+                >
+                  <Send className="h-4 w-4" /> Test Telegram
+                </button>
+              </div>
             </div>
             {testResult && <p className="text-sm text-zinc-600 dark:text-zinc-300">{testResult}</p>}
             <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
