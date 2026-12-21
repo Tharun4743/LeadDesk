@@ -61,7 +61,7 @@ export function GlassSurface({
 }) {
   return (
     <div
-      className={`rounded-2xl border border-[#E9E2F5] bg-white/90 shadow-[0_10px_35px_-15px_rgba(109,40,217,0.12)] backdrop-blur-md ${className}`}
+      className={`rounded-2xl border border-[#E9E2F5] bg-white/90 shadow-[0_10px_35px_-15px_rgba(109,40,217,0.12)] backdrop-blur-md dark:border-[#2B2545] dark:bg-[#181528]/90 ${className}`}
     >
       {children}
     </div>
@@ -77,18 +77,18 @@ export function AmbientBackground({
 }) {
   return (
     <div
-      className={`relative min-h-[100dvh] overflow-x-hidden bg-[#F8F6FF] text-[#252044] ${className}`}
+      className={`relative min-h-[100dvh] overflow-x-hidden bg-[#F8F6FF] text-[#252044] dark:bg-[#0F0D1A] dark:text-[#F4F2FF] ${className}`}
     >
       <FluidGradient />
-      <GradientOrb className="-left-24 -top-24 h-96 w-96 bg-[#EDE5FF]/90" />
-      <GradientOrb className="-right-24 top-12 h-80 w-80 bg-[#DDD6FE]/70" />
-      <GradientOrb className="bottom-0 left-1/3 h-72 w-72 bg-[#F0EBFF]/80" />
+      <GradientOrb className="-left-24 -top-24 h-96 w-96 bg-[#EDE5FF]/90 dark:bg-[#2B2545]/60" />
+      <GradientOrb className="-right-24 top-12 h-80 w-80 bg-[#DDD6FE]/70 dark:bg-[#3B3260]/50" />
+      <GradientOrb className="bottom-0 left-1/3 h-72 w-72 bg-[#F0EBFF]/80 dark:bg-[#221D3A]/70" />
       <FloatingBubble className="left-[8%] top-28 hidden h-16 w-16 md:block" />
       <FloatingBubble className="right-[10%] top-44 hidden h-12 w-12 [animation-delay:3s] md:block" />
       <FloatingBubble className="bottom-20 left-[14%] hidden h-10 w-10 [animation-delay:6s] md:block" />
       <DecorativeDots className="left-6 top-36 hidden lg:block" />
       <DecorativeDots className="bottom-16 right-8 hidden lg:block" />
-      <div className="relative z-10 w-full">{children}</div>
+      <div className="relative z-10 flex min-h-[100dvh] w-full flex-col">{children}</div>
     </div>
   );
 }

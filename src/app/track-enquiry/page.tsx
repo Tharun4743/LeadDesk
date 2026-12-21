@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { LeadDeskLogo } from "@/components/LeadDeskLogo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { ArrowLeft, CheckCircle2, Clock, KeyRound, Mail, Search } from "lucide-react";
 
 interface TrackingData {
@@ -107,33 +108,36 @@ export default function TrackEnquiryPage() {
 
   return (
     <AmbientBackground className="flex flex-col">
-      <header className="border-b border-[#E9E2F5] bg-white/80 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#E9E2F5] bg-white/80 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/90">
         <div className="ld-page-container flex items-center justify-between py-4">
           <LeadDeskLogo />
-          <Link
-            href="/" className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E9E2F5] bg-white px-3 py-1.5 text-sm font-medium text-[#252044] shadow-sm transition hover:bg-[#F8F6FF]"
-          >
-            <ArrowLeft className="h-4 w-4 text-[#7C3AED]" /> Submit Enquiry
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/" className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E9E2F5] bg-white px-3 py-1.5 text-sm font-medium text-[#252044] shadow-sm transition hover:bg-[#F8F6FF] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+            >
+              <ArrowLeft className="h-4 w-4 text-[#7C3AED]" /> Submit Enquiry
+            </Link>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto flex w-full flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
-        <div className="mb-6 flex items-center gap-2 text-xs font-medium text-[#6B6490]">
-          <span className={`rounded-full px-3 py-1 ${step === "request" ? "bg-[#7C3AED] text-white" : "bg-white/90 text-[#6B6490] border border-[#E9E2F5]"}`}>
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
+        <div className="mb-6 flex items-center justify-center gap-2 text-xs font-medium text-[#6B6490] dark:text-zinc-400">
+          <span className={`rounded-full px-3 py-1 ${step === "request" ? "bg-[#7C3AED] text-white" : "border border-[#E9E2F5] bg-white/90 text-[#6B6490] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"}`}>
             1. Verify
           </span>
           <span>→</span>
-          <span className={`rounded-full px-3 py-1 ${step === "verify" ? "bg-[#7C3AED] text-white" : "bg-white/90 text-[#6B6490] border border-[#E9E2F5]"}`}>
+          <span className={`rounded-full px-3 py-1 ${step === "verify" ? "bg-[#7C3AED] text-white" : "border border-[#E9E2F5] bg-white/90 text-[#6B6490] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"}`}>
             2. OTP
           </span>
           <span>→</span>
-          <span className={`rounded-full px-3 py-1 ${step === "view" ? "bg-[#7C3AED] text-white" : "bg-white/90 text-[#6B6490] border border-[#E9E2F5]"}`}>
+          <span className={`rounded-full px-3 py-1 ${step === "view" ? "bg-[#7C3AED] text-white" : "border border-[#E9E2F5] bg-white/90 text-[#6B6490] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"}`}>
             3. Status
           </span>
         </div>
         {step !== "view" && (
-          <div className="ld-card w-full max-w-md">
+          <div className="ld-card mx-auto w-full max-w-md">
             <h1 className="ld-section-title text-center">Track Your Enquiry</h1>
 
             {error && (

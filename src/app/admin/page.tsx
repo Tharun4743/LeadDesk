@@ -184,7 +184,13 @@ export default function AdminDashboardPage() {
   const [userMsg, setUserMsg] = useState("");
 
   useEffect(() => {
+    const saved = localStorage.getItem("leaddesk_theme");
+    if (saved === "dark") setDark(true);
+  }, []);
+
+  useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
+    localStorage.setItem("leaddesk_theme", dark ? "dark" : "light");
   }, [dark]);
 
   const loadStats = useCallback(async () => {

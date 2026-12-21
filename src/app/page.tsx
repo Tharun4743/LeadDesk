@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { LeadDeskLogo } from "@/components/LeadDeskLogo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { PhoneInput } from "@/components/PhoneInput";
 import {
   CheckCircle2,
@@ -76,16 +77,17 @@ export default function PublicEnquiryPage() {
 
   return (
     <AmbientBackground>
-      <header className="sticky top-0 z-40 border-b border-[#E9E2F5] bg-white/80 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#E9E2F5] bg-white/80 backdrop-blur-md dark:border-[#2B2545] dark:bg-[#181528]/80">
         <div className="ld-page-container flex items-center justify-between py-4">
           <LeadDeskLogo />
           <div className="flex items-center gap-3">
             <Link
-              href="/track-enquiry" className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E9E2F5] bg-white px-3 py-1.5 text-sm font-medium text-[#252044] shadow-sm transition hover:bg-[#F8F6FF]"
+              href="/track-enquiry" className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#E9E2F5] bg-white px-3 py-1.5 text-sm font-medium text-[#252044] shadow-sm transition hover:bg-[#F8F6FF] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
             >
               <ClipboardList className="h-4 w-4 text-[#7C3AED]" />
               <span>Track Enquiry</span>
             </Link>
+            <ThemeToggle />
           </div>
         </div>
       </header>

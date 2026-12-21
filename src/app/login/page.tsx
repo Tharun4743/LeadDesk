@@ -5,6 +5,7 @@ import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { LeadDeskLogo } from "@/components/LeadDeskLogo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   ShieldCheck,
   Lock,
@@ -234,11 +235,12 @@ export default function AdminLoginPage() {
 
           <div className="p-8 sm:p-10">
             <div className="mb-6 flex flex-col items-start">
-              <div className="mb-4">
+              <div className="mb-4 flex w-full items-center justify-between">
                 <LeadDeskLogo />
+                <ThemeToggle />
               </div>
               {mode !== "login" && (
-                <h1 className="text-2xl font-bold tracking-tight text-[#252044]">
+                <h1 className="text-2xl font-bold tracking-tight text-[#252044] dark:text-zinc-100">
                   {title}
                 </h1>
               )}
