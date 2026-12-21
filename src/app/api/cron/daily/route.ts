@@ -69,26 +69,31 @@ export async function GET(request: Request) {
     }
 
     let sentCount = 0;
-    for (const item of dueFollowUps as Array<{
+    const dueList = dueFollowUps as Array<{
       id: string;
       lead_id: string;
       scheduled_at: string;
       notes: string;
       lead_number: string;
       customer_name: string;
-    }>) {
-      const ok = await notifyFollowUpDue({
-        leadId: item.lead_id,
-        leadNumber: item.lead_number,
-        customerName: item.customer_name,
-        notes: item.notes,
-        scheduledAt: item.scheduled_at,
-      });
-
-      if (ok) {
-        await sql`UPDATE follow_ups SET notification_sent = TRUE WHERE id = ${item.id}`;
-        sentCount++;
-      }
+    }>;
+    for (let i = 0; i < dueList.length; i += 5) {
+      const batch = dueList.slice(i, i + 5);
+      await Promise.allSettled(
+        batch.map(async (item) => {
+          const ok = await notifyFollowUpDue({
+            leadId: item.lead_id,
+            leadNumber: item.lead_number,
+            customerName: item.customer_name,
+            notes: item.notes,
+            scheduledAt: item.scheduled_at,
+          });
+          if (ok) {
+            await sql`UPDATE follow_ups SET notification_sent = TRUE WHERE id = ${item.id}`;
+            sentCount++;
+          }
+        })
+      );
     }
 
     const webhookRetry = await retryPendingWebhooks();

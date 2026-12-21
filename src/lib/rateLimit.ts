@@ -39,6 +39,13 @@ export interface RateLimitResult {
  * Call this BEFORE processing the request body.
  */
 export function checkRateLimit(ip: string, now: number = Date.now()): RateLimitResult {
+  if (buckets.size > 500) {
+    for (const [k, w] of buckets.entries()) {
+      if (now - w.windowStart >= RATE_LIMIT_WINDOW_MS) {
+        buckets.delete(k);
+      }
+    }
+  }
   const window = buckets.get(ip);
 
   // No window yet, or the previous window has expired -> start a fresh one.

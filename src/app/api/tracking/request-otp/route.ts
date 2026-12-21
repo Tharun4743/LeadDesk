@@ -52,12 +52,20 @@ export async function POST(request: Request) {
     const code = String(crypto.randomInt(100000, 999999));
     const otpHash = hashOtp(code);
 
+    // Invalidate previous unused OTPs for this lead+email
     await sql`
-      INSERT INTO enquiry_tracking_otps (lead_id, email, otp_hash, expires_at)
-      VALUES (${lead.id}, ${lead.email}, ${otpHash}, NOW() + INTERVAL '15 minutes')
+      UPDATE enquiry_tracking_otps
+      SET used_at = NOW()
+      WHERE lead_id = ${lead.id} AND email = ${lead.email} AND used_at IS NULL
     `;
 
-    await sendBrevoEmail({
+    const inserted = await sql`
+      INSERT INTO enquiry_tracking_otps (lead_id, email, otp_hash, expires_at)
+      VALUES (${lead.id}, ${lead.email}, ${otpHash}, NOW() + INTERVAL '15 minutes')
+      RETURNING id
+    `;
+
+    const mailRes = await sendBrevoEmail({
       toEmail: lead.email,
       toName: lead.customer_name,
       subject: `LeadDesk Enquiry Verification Code (${lead.lead_number})`,
@@ -71,6 +79,11 @@ export async function POST(request: Request) {
         </div>
       `,
     });
+
+    if (!mailRes.ok && inserted[0]?.id) {
+      await sql`DELETE FROM enquiry_tracking_otps WHERE id = ${inserted[0].id}`;
+      return NextResponse.json({ ok: false, error: "Failed to send verification code" }, { status: 502 });
+    }
 
     return NextResponse.json({
       ok: true,

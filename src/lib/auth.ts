@@ -20,7 +20,8 @@ export function hashToken(raw: string): string {
 }
 
 export function hashOtp(code: string): string {
-  return crypto.createHmac("sha256", getSessionSecret()).update(code).digest("hex");
+  const otpSecret = process.env.OTP_HMAC_SECRET || getSessionSecret();
+  return crypto.createHmac("sha256", otpSecret).update(`otp:${code}`).digest("hex");
 }
 
 export function validatePasswordStrength(password: string, minLength = 8): string | null {

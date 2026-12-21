@@ -3,9 +3,10 @@ import { getSql } from "@/lib/neon";
 import { hashPassword, validatePasswordStrength } from "@/lib/auth";
 import { getSecuritySettings } from "@/lib/securitySettings";
 import { checkRateLimitPersistent } from "@/lib/rateLimit";
+import { getClientIp } from "@/lib/audit";
 
 export async function POST(request: NextRequest) {
-  const ip = (request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
+  const ip = getClientIp(request);
   const limit = await checkRateLimitPersistent(`signup:${ip}`);
   if (!limit.allowed) {
     return NextResponse.json(
@@ -61,6 +62,12 @@ export async function POST(request: NextRequest) {
       message: "Account created! An administrator must approve your account before you can sign in.",
     });
   } catch (err) {
+    if (typeof err === "object" && err !== null && "code" in err && (err as { code?: string }).code === "23505") {
+      return NextResponse.json(
+        { ok: false, error: "An account with this email already exists." },
+        { status: 409 }
+      );
+    }
     console.error("[signup] Error:", err instanceof Error ? err.message : "unknown");
     return NextResponse.json({ ok: false, error: "Unable to create account" }, { status: 500 });
   }
