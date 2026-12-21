@@ -349,15 +349,13 @@ export default function AdminDashboardPage() {
     {
       group: "Sales",
       items: [
-        { id: "leads", label: "All Leads", icon: <Users className="h-4 w-4 shrink-0 text-blue-500 dark:text-blue-400" /> },
-        { id: "new", label: "New Leads", icon: <UserPlus className="h-4 w-4 shrink-0 text-emerald-500 dark:text-emerald-400" /> },
+        { id: "leads", label: "Leads", icon: <Users className="h-4 w-4 shrink-0 text-blue-500 dark:text-blue-400" /> },
       ],
     },
     {
       group: "Productivity",
       items: [
-        { id: "followups", label: "Follow-ups", icon: <CalendarClock className="h-4 w-4 shrink-0 text-amber-500 dark:text-amber-400" /> },
-        { id: "calendar", label: "Calendar", icon: <Calendar className="h-4 w-4 shrink-0 text-violet-500 dark:text-violet-400" /> },
+        { id: "calendar", label: "Follow-ups & Calendar", icon: <Calendar className="h-4 w-4 shrink-0 text-violet-500 dark:text-violet-400" /> },
         { id: "notifications", label: "Notifications", icon: <Bell className="h-4 w-4 shrink-0 text-rose-500 dark:text-rose-400" /> },
       ],
     },
