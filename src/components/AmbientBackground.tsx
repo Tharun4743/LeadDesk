@@ -88,7 +88,7 @@ export function AmbientBackground({
       <FloatingBubble className="bottom-20 left-[14%] hidden h-10 w-10 [animation-delay:6s] md:block" />
       <DecorativeDots className="left-6 top-36 hidden lg:block" />
       <DecorativeDots className="bottom-16 right-8 hidden lg:block" />
-      <div className="relative z-10">{children}</div>
+      <div className="relative z-10 w-full">{children}</div>
     </div>
   );
 }
