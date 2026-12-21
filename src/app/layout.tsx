@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LeadDesk — Lead Manager",
-  description: "A small lead manager: capture enquiries, track them, export them.",
+  title: "LeadDesk — Centralized Lead Management & CRM",
+  description:
+    "Capture, track, manage, and convert customer enquiries with LeadDesk CRM.",
+  icons: {
+    icon: "/logo.jpg",
+    apple: "/logo.jpg",
+  },
 };
 
 export default function RootLayout({
