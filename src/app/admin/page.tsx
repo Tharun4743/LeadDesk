@@ -409,17 +409,19 @@ export default function AdminDashboardPage() {
           sidebarCollapsed ? "w-16" : "w-64"
         }`}
       >
-        <div className="mb-5 flex items-center justify-between px-2">
+        <div className={`mb-5 flex items-center ${sidebarCollapsed ? "flex-col gap-2" : "justify-between px-2"}`}>
           <LeadDeskLogo showText={!sidebarCollapsed} />
           <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setDark(!dark)}
-              aria-label="Toggle theme"
-              className="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-            >
-              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
+            {!sidebarCollapsed && (
+              <button
+                type="button"
+                onClick={() => setDark(!dark)}
+                aria-label="Toggle theme"
+                className="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              >
+                {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
@@ -473,10 +475,13 @@ export default function AdminDashboardPage() {
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40"
+            title="Sign Out"
+            className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 ${
+              sidebarCollapsed ? "justify-center" : ""
+            }`}
           >
-            <LogOut className="h-4 w-4" />
-            Sign Out
+            <LogOut className="h-4 w-4 shrink-0" />
+            {!sidebarCollapsed && <span>Sign Out</span>}
           </button>
         </div>
       </aside>
