@@ -1156,7 +1156,7 @@ export default function AdminDashboardPage() {
                   onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
                   className="flex-1 rounded-lg border border-zinc-300 bg-white px-2 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900"
                 >
-                  {USER_ROLES.filter((r) => r !== "super_admin").map((r) => (
+                  {USER_ROLES.map((r) => (
                     <option key={r} value={r}>{r}</option>
                   ))}
                 </select>
