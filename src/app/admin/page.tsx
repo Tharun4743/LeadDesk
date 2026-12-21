@@ -528,23 +528,6 @@ export default function AdminDashboardPage() {
 
         <main className="flex-1 overflow-y-auto p-4 sm:p-6">
           <div className="w-full">
-            {(tab === "overview" || tab === "notifications") && (
-              <div className="hidden lg:flex items-center justify-end mb-2">
-                <button
-                  type="button"
-                  onClick={() => setTab("notifications")}
-                  aria-label="Notifications"
-                  title="Notifications"
-                  className={`rounded-lg border border-zinc-200 bg-white p-2 shadow-sm transition dark:border-zinc-800 dark:bg-zinc-900 ${
-                    tab === "notifications"
-                      ? "text-rose-600 dark:text-rose-400"
-                      : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                  }`}
-                >
-                  <Bell className="h-4 w-4" />
-                </button>
-              </div>
-            )}
         {/* Authenticated Skeleton Loading for stats-dependent tabs */}
         {!stats && (tab === "overview" || tab === "followups" || tab === "calendar" || tab === "analytics" || tab === "notifications") && (
           <div className="space-y-6 animate-pulse">
@@ -564,10 +547,21 @@ export default function AdminDashboardPage() {
         )}
         {tab === "overview" && stats && (
           <div className="space-y-6">
-            <h1 className="flex items-center gap-2.5 text-2xl font-bold">
-              <LayoutDashboard className="h-6 w-6 text-indigo-500 dark:text-indigo-400" />
-              Dashboard Overview
-            </h1>
+            <div className="flex items-center justify-between">
+              <h1 className="flex items-center gap-2.5 text-2xl font-bold">
+                <LayoutDashboard className="h-6 w-6 text-indigo-500 dark:text-indigo-400" />
+                Dashboard Overview
+              </h1>
+              <button
+                type="button"
+                onClick={() => setTab("notifications")}
+                aria-label="Notifications"
+                title="Notifications"
+                className="hidden lg:inline-flex rounded-lg border border-zinc-200 bg-white p-2 text-zinc-600 shadow-sm transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              >
+                <Bell className="h-4 w-4" />
+              </button>
+            </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 { label: "Total Leads", value: stats.summary.total, border: "border-t-2 border-t-indigo-500", text: "text-indigo-600 dark:text-indigo-400" },
