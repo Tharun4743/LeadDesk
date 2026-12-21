@@ -521,8 +521,8 @@ export default function AdminDashboardPage() {
 
         <main className="flex-1 overflow-y-auto p-4 sm:p-8">
           <div className="mx-auto max-w-7xl">
-        {/* Overview */}
-        {tab === "overview" && !stats && (
+        {/* Authenticated Skeleton Loading for stats-dependent tabs */}
+        {!stats && (tab === "overview" || tab === "followups" || tab === "calendar" || tab === "analytics" || tab === "notifications") && (
           <div className="space-y-6 animate-pulse">
             <div className="h-8 w-52 rounded-lg bg-zinc-200 dark:bg-zinc-800" />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
