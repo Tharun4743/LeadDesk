@@ -119,7 +119,24 @@ interface StatsResponse {
 
 export default function AdminDashboardPage() {
   const router = useRouter();
-  const [tab, setTab] = useState<NavTab>("overview");
+  const [tab, setTabState] = useState<NavTab>("overview");
+  const setTab = useCallback((next: NavTab) => {
+    setTabState(next);
+    if (typeof window !== "undefined") {
+      const url = next === "overview" ? "/admin" : `/admin?tab=${next}`;
+      window.history.replaceState(null, "", url);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const p = new URLSearchParams(window.location.search).get("tab") as NavTab | null;
+      const valid: NavTab[] = ["overview", "leads", "new", "followups", "calendar", "notifications", "analytics", "users", "settings"];
+      if (p && valid.includes(p)) {
+        setTabState(p);
+      }
+    }
+  }, []);
   const [dark, setDark] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [me, setMe] = useState<{ userId: string; name: string; email: string; role: string } | null>(
