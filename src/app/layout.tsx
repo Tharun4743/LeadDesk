@@ -8,8 +8,16 @@ export const metadata: Metadata = {
   description:
     "Capture, track, manage, and convert customer enquiries with LeadDesk CRM.",
   icons: {
-    icon: "/logo.jpg",
-    apple: "/logo.jpg",
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
+  },
+  openGraph: {
+    title: "LeadDesk — Centralized Lead Management & CRM",
+    description:
+      "Capture, track, manage, and convert customer enquiries with LeadDesk CRM.",
+    siteName: "LeadDesk",
+    url: "https://leaddeskk.vercel.app/",
   },
 };
 
