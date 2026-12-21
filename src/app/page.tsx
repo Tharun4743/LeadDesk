@@ -2,23 +2,19 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { AmbientBackground } from "@/components/AmbientBackground";
 import { LeadDeskLogo } from "@/components/LeadDeskLogo";
 import { PhoneInput } from "@/components/PhoneInput";
 import {
   CheckCircle2,
   Send,
-  ShieldCheck,
-  Sparkles,
   Phone,
   Mail,
   Building2,
   Briefcase,
   IndianRupee,
-  Globe,
   MessageSquare,
   User,
-  Sun,
-  Moon,
   Lock,
   ClipboardList,
 } from "lucide-react";
@@ -30,7 +26,6 @@ import {
 } from "@/lib/constants";
 
 export default function PublicEnquiryPage() {
-  const [dark, setDark] = useState(false);
   const [form, setForm] = useState({
     customer_name: "",
     email: "",
@@ -80,55 +75,43 @@ export default function PublicEnquiryPage() {
   }
 
   return (
-    <div className="min-h-screen leaddesk-canvas text-zinc-900 dark:text-zinc-100 dark:text-zinc-100">
-      <header className="border-b border-zinc-200 bg-white/80 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/80">
-        <div className="flex w-full items-center justify-between px-6 py-4">
+    <AmbientBackground>
+      <header className="sticky top-0 z-40 border-b border-[#E9E2F5] bg-white/80 backdrop-blur-md">
+        <div className="ld-page-container flex items-center justify-between py-4">
           <LeadDeskLogo />
           <div className="flex items-center gap-3">
             <Link
               href="/track-enquiry"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-1.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
+              className="ld-btn-secondary h-10 px-3.5 text-sm"
             >
-              <ClipboardList className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+              <ClipboardList className="h-4 w-4 text-[#7C3AED]" />
               <span>Track Enquiry</span>
             </Link>
-            <button
-              type="button"
-              onClick={() => {
-                const next = !dark;
-                setDark(next);
-                document.documentElement.classList.toggle("dark", next);
-              }}
-              aria-label="Toggle theme"
-              className="rounded-lg border border-zinc-200 p-1.5 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-            >
-              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-[960px] px-4 py-12">
+      <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <div className="mb-8 text-center">
-          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#E8E3F5] bg-white/90 px-3 py-1 text-xs font-semibold text-[#6D28D9] shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-violet-400">
+          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#E9E2F5] bg-white/90 px-3 py-1 text-xs font-semibold text-[#6D28D9] shadow-sm">
             Let&apos;s Build Together
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-[#171638] sm:text-4xl dark:text-zinc-100">
-            Request a <span className="text-[#6D28D9] dark:text-violet-400">Quote</span> or Consultation
+          <h1 className="ld-page-title">
+            Request a <span className="text-[#7C3AED]">Quote</span> or Consultation
           </h1>
-          <p className="mt-2 text-[#77758F] dark:text-zinc-400">
+          <p className="ld-body mt-2">
             Tell us about your project. Our team responds within 1 business day.
           </p>
-          <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6]" />
+          <div className="mx-auto mt-4 h-1 w-14 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6]" />
         </div>
 
         {success ? (
-          <div className="rounded-2xl border border-emerald-200 bg-white p-8 text-center shadow-sm dark:border-emerald-900/50 dark:bg-zinc-900">
-            <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600 dark:text-emerald-400" />
-            <h2 className="mt-4 text-2xl font-semibold">Enquiry Received</h2>
-            <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+          <div className="ld-card items-center text-center">
+            <CheckCircle2 className="h-12 w-12 text-emerald-600" />
+            <h2 className="ld-section-title mt-4">Enquiry Received</h2>
+            <p className="ld-body mt-2">
               Thank you! Your reference ID is{" "}
-              <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-100">
+              <span className="font-mono font-semibold text-[#252044]">
                 {success.leadNumber}
               </span>
               .
@@ -146,18 +129,15 @@ export default function PublicEnquiryPage() {
                   message: "",
                 });
               }}
-              className="mt-6 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+              className="ld-btn-primary mt-6"
             >
               Submit Another Enquiry
             </button>
           </div>
         ) : (
-          <form
-            onSubmit={handleSubmit}
-            className="space-y-5 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8 dark:border-zinc-800 dark:bg-zinc-900"
-          >
+          <form onSubmit={handleSubmit} className="ld-card space-y-5">
             {serverError && (
-              <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/50 dark:text-red-300">
+              <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
                 {serverError}
               </div>
             )}
@@ -178,8 +158,8 @@ export default function PublicEnquiryPage() {
 
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label className="mb-1.5 flex items-center gap-1.5 text-sm font-medium">
-                  <User className="h-4 w-4 text-zinc-400" /> Full Name *
+                <label className="ld-label flex items-center gap-1.5">
+                  <User className="h-4 w-4 text-[#8E86B3]" /> Full Name *
                 </label>
                 <input
                   required
@@ -187,16 +167,16 @@ export default function PublicEnquiryPage() {
                   value={form.customer_name}
                   onChange={(e) => setForm({ ...form, customer_name: e.target.value })}
                   placeholder="Enter your full name"
-                  className="w-full rounded-lg border border-zinc-300 bg-transparent px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none dark:border-zinc-700"
+                  className="ld-input"
                 />
                 {errors.customer_name && (
-                  <p className="mt-1 text-xs text-red-600">{errors.customer_name}</p>
+                  <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.customer_name}</p>
                 )}
               </div>
 
               <div>
-                <label className="mb-1.5 flex items-center gap-1.5 text-sm font-medium">
-                  <Mail className="h-4 w-4 text-zinc-400" /> Email Address *
+                <label className="ld-label flex items-center gap-1.5">
+                  <Mail className="h-4 w-4 text-[#8E86B3]" /> Email Address *
                 </label>
                 <input
                   required
@@ -204,14 +184,14 @@ export default function PublicEnquiryPage() {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="Enter your business or contact email address"
-                  className="w-full rounded-lg border border-zinc-300 bg-transparent px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none dark:border-zinc-700"
+                  className="ld-input"
                 />
-                {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}
+                {errors.email && <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.email}</p>}
               </div>
 
               <div>
-                <label htmlFor="phone-input" className="mb-1.5 flex items-center gap-1.5 text-sm font-medium">
-                  <Phone className="h-4 w-4 text-zinc-400" /> Phone Number *
+                <label htmlFor="phone-input" className="ld-label flex items-center gap-1.5">
+                  <Phone className="h-4 w-4 text-[#8E86B3]" /> Phone Number *
                 </label>
                 <PhoneInput
                   id="phone-input"
@@ -219,31 +199,31 @@ export default function PublicEnquiryPage() {
                   value={form.phone}
                   onChange={(phone) => setForm({ ...form, phone })}
                 />
-                {errors.phone && <p className="mt-1 text-xs text-red-600">{errors.phone}</p>}
+                {errors.phone && <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.phone}</p>}
               </div>
 
               <div>
-                <label className="mb-1.5 flex items-center gap-1.5 text-sm font-medium">
-                  <Building2 className="h-4 w-4 text-zinc-400" /> Company Name
+                <label className="ld-label flex items-center gap-1.5">
+                  <Building2 className="h-4 w-4 text-[#8E86B3]" /> Company Name
                 </label>
                 <input
                   type="text"
                   value={form.company}
                   onChange={(e) => setForm({ ...form, company: e.target.value })}
                   placeholder="Enter your company name (optional)"
-                  className="w-full rounded-lg border border-zinc-300 bg-transparent px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none dark:border-zinc-700"
+                  className="ld-input"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 flex items-center gap-1.5 text-sm font-medium">
-                  <Briefcase className="h-4 w-4 text-zinc-400" /> Required Service *
+                <label className="ld-label flex items-center gap-1.5">
+                  <Briefcase className="h-4 w-4 text-[#8E86B3]" /> Required Service *
                 </label>
                 <select
                   required
                   value={form.service}
                   onChange={(e) => setForm({ ...form, service: e.target.value })}
-                  className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900"
+                  className="ld-select"
                 >
                   <option value="">Select the service you require</option>
                   {SERVICE_OPTIONS.map((s) => (
@@ -255,13 +235,13 @@ export default function PublicEnquiryPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 flex items-center gap-1.5 text-sm font-medium">
-                  <IndianRupee className="h-4 w-4 text-zinc-400" /> Project Budget
+                <label className="ld-label flex items-center gap-1.5">
+                  <IndianRupee className="h-4 w-4 text-[#8E86B3]" /> Project Budget
                 </label>
                 <select
                   value={form.budget}
                   onChange={(e) => setForm({ ...form, budget: e.target.value })}
-                  className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900"
+                  className="ld-select"
                 >
                   <option value="">Select your estimated project budget</option>
                   {BUDGET_OPTIONS.map((b) => (
@@ -275,10 +255,10 @@ export default function PublicEnquiryPage() {
 
             <div>
               <div className="mb-1.5 flex items-center justify-between">
-                <label className="flex items-center gap-1.5 text-sm font-medium">
-                  <MessageSquare className="h-4 w-4 text-zinc-400" /> Project Details *
+                <label className="flex items-center gap-1.5 text-[13px] font-medium text-[#3B345E]">
+                  <MessageSquare className="h-4 w-4 text-[#8E86B3]" /> Project Details *
                 </label>
-                <span className="text-xs text-zinc-400">{form.message.length}/3000</span>
+                <span className="text-xs text-[#6B6490]">{form.message.length}/3000</span>
               </div>
               <textarea
                 required
@@ -287,43 +267,37 @@ export default function PublicEnquiryPage() {
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Describe your project requirements, objectives and expected timeline"
-                className="min-h-[104px] w-full rounded-lg border border-zinc-300 bg-transparent px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none dark:border-zinc-700"
+                className="ld-textarea min-h-[104px]"
               />
-              {errors.message && <p className="mt-1 text-xs text-red-600">{errors.message}</p>}
+              {errors.message && <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.message}</p>}
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
+              className="ld-btn-primary h-12 w-full"
             >
               <Send className="h-4 w-4" />
               {submitting ? "Submitting..." : "Submit Enquiry"}
             </button>
 
-            <p className="flex items-center justify-center gap-1.5 pt-1 text-center text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="flex items-center justify-center gap-1.5 pt-1 text-center text-xs text-[#6B6490]">
               <Lock className="h-3.5 w-3.5 shrink-0" />
               Your information is secure and will be kept confidential.
             </p>
           </form>
         )}
 
-        <div className="mt-6 flex items-center justify-center gap-3 text-xs text-[#77758F] dark:text-zinc-400">
-          <span className="h-px w-12 bg-[#E8E3F5] dark:bg-zinc-800" />
-          <span>Your information is secure and will be kept confidential.</span>
-          <span className="h-px w-12 bg-[#E8E3F5] dark:bg-zinc-800" />
-        </div>
-
-        <div className="mt-4 text-center text-sm text-zinc-600 dark:text-zinc-400">
+        <div className="mt-6 text-center text-sm text-[#6B6490]">
           Already submitted an enquiry?{" "}
           <Link
             href="/track-enquiry"
-            className="font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+            className="font-semibold text-[#7C3AED] hover:underline"
           >
             Track My Enquiry
           </Link>
         </div>
       </main>
-    </div>
+    </AmbientBackground>
   );
 }
