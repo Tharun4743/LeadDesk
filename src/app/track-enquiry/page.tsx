@@ -221,9 +221,27 @@ export default function TrackEnquiryPage() {
                     Submitted on {new Date(data.enquiry.created_at).toLocaleDateString()}
                   </p>
                 </div>
-                <span className="rounded-full bg-indigo-50 px-3.5 py-1 text-sm font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
-                  {data.enquiry.tracking_status}
-                </span>
+                <div className="flex items-center gap-3">
+                  <span className="rounded-full bg-indigo-50 px-3.5 py-1 text-sm font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                    {data.enquiry.tracking_status}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      await fetch("/api/tracking/status", { method: "DELETE" }).catch(() => {});
+                      setData(null);
+                      setLeadNumber("");
+                      setEmail("");
+                      setCode("");
+                      setError("");
+                      setInfo("");
+                      setStep("request");
+                    }}
+                    className="rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-600 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                  >
+                    Track Another Enquiry
+                  </button>
+                </div>
               </div>
             </div>
 

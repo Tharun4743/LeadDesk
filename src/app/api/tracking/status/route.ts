@@ -3,6 +3,17 @@ import { NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
 import { verifySessionToken } from "@/lib/auth";
 
+export async function DELETE() {
+  const res = NextResponse.json({ ok: true });
+  res.cookies.set("leaddesk_tracking_session", "", {
+    httpOnly: true,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 0,
+  });
+  return res;
+}
+
 export async function GET() {
   const cookieStore = await cookies();
   const token = cookieStore.get("leaddesk_tracking_session")?.value;
