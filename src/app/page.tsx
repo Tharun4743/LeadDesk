@@ -80,7 +80,7 @@ export default function PublicEnquiryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
       <header className="border-b border-zinc-200 bg-white/80 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/80">
         <div className="flex w-full items-center justify-between px-6 py-4">
           <LeadDeskLogo />
