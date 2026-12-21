@@ -564,6 +564,71 @@ export default function AdminDashboardPage() {
                 </div>
               ))}
             </div>
+
+            <div className="grid gap-6 lg:grid-cols-2">
+              <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="mb-4 flex items-center justify-between">
+                  <h2 className="font-semibold text-zinc-900 dark:text-zinc-100">Recent Leads</h2>
+                  <button
+                    type="button"
+                    onClick={() => setTab("leads")}
+                    className="text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+                  >
+                    View all
+                  </button>
+                </div>
+                {leads.length === 0 ? (
+                  <p className="text-sm text-zinc-500">No leads yet.</p>
+                ) : (
+                  <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                    {leads.slice(0, 5).map((l) => (
+                      <div
+                        key={l.id}
+                        onClick={() => openLeadDetail(l.id)}
+                        className="flex cursor-pointer items-center justify-between py-2.5 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800/40"
+                      >
+                        <div>
+                          <div className="font-medium">
+                            <span className="mr-2 font-mono text-xs text-zinc-400">{l.lead_number}</span>
+                            {l.customer_name}
+                          </div>
+                          <div className="text-xs text-zinc-500">{l.service}</div>
+                        </div>
+                        <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                          {l.status}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="mb-4 flex items-center justify-between">
+                  <h2 className="font-semibold text-zinc-900 dark:text-zinc-100">Service Demand</h2>
+                  <button
+                    type="button"
+                    onClick={() => setTab("analytics")}
+                    className="text-xs font-medium text-cyan-600 hover:underline dark:text-cyan-400"
+                  >
+                    Full analytics
+                  </button>
+                </div>
+                <div className="space-y-3">
+                  {stats.charts.serviceDistribution.map((row) => (
+                    <div key={row.service} className="flex items-center justify-between text-sm">
+                      <span className="text-zinc-700 dark:text-zinc-300">{row.service}</span>
+                      <span className="rounded-md bg-zinc-100 px-2 py-0.5 font-mono text-xs font-semibold dark:bg-zinc-800">
+                        {row.count}
+                      </span>
+                    </div>
+                  ))}
+                  {stats.charts.serviceDistribution.length === 0 && (
+                    <p className="text-sm text-zinc-500">No service data yet.</p>
+                  )}
+                </div>
+              </div>
+            </div>
           </div>
         )}
 
