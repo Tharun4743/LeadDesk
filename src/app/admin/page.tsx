@@ -981,29 +981,16 @@ export default function AdminDashboardPage() {
 
         {/* Settings */}
         {tab === "settings" && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <h1 className="flex items-center gap-2.5 text-2xl font-bold">
               <Settings className="h-6 w-6 text-slate-500 dark:text-slate-400" />
               Settings
             </h1>
-            <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                    Profile &amp; Account Settings
-                  </h2>
-                  <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                    Manage your personal profile, password, active sessions, and Telegram notifications.
-                  </p>
-                </div>
-                <Link
-                  href="/profile"
-                  className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700"
-                >
-                  Open Profile &amp; Account Settings
-                </Link>
-              </div>
-            </div>
+            <iframe
+              src="/profile"
+              title="Profile & Account Settings"
+              className="h-[calc(100vh-10rem)] w-full rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950"
+            />
           </div>
         )}
 
