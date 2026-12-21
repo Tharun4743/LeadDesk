@@ -1133,12 +1133,15 @@ export default function AdminDashboardPage() {
 
         {/* Notifications */}
         {tab === "notifications" && stats && (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h1 className="ld-page-title flex items-center gap-2.5">
-                <Bell className="h-6 w-6 text-rose-500 dark:text-rose-400" />
-                Notification Center
-              </h1>
+          <div className="mx-auto max-w-2xl rounded-2xl border border-[#E9E2F5] bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <Bell className="h-5 w-5 text-[#6D28D9] dark:text-violet-400" />
+                <h1 className="text-lg font-bold text-[#252044] dark:text-zinc-100">Notifications</h1>
+                <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-semibold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+                  {stats.recentNotifications.length} logs
+                </span>
+              </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -1146,59 +1149,76 @@ export default function AdminDashboardPage() {
                     await fetch("/api/notifications/read-all", { method: "POST" }).catch(() => {});
                     setTestResult("All notifications marked as read.");
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#EDE5FF] px-3 py-1.5 text-xs font-semibold text-[#6D28D9] transition hover:bg-[#E2D6FF] dark:bg-violet-950/60 dark:text-violet-300"
                 >
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Mark all as read
+                  <CheckCircle2 className="h-3.5 w-3.5" /> Mark all read
                 </button>
                 <button
                   type="button"
                   onClick={handleTestTelegram}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#6D28D9] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#5B21B6]"
                 >
-                  <Send className="h-4 w-4" /> Test Telegram
+                  <Send className="h-3.5 w-3.5" /> Test Telegram
                 </button>
               </div>
             </div>
-            {testResult && <p className="text-sm text-zinc-600 dark:text-zinc-300">{testResult}</p>}
-            <div className="overflow-x-auto rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-              <table className="w-full text-left text-sm">
-                <thead className="border-b border-zinc-200 text-xs uppercase text-zinc-500 dark:border-zinc-800">
-                  <tr>
-                    <th className="px-4 py-3">Lead</th>
-                    <th className="px-4 py-3">Channel</th>
-                    <th className="px-4 py-3">Status</th>
-                    <th className="px-4 py-3">Attempts</th>
-                    <th className="px-4 py-3">Error</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
-                  {stats.recentNotifications.map((n) => (
-                    <tr key={n.id}>
-                      <td className="px-4 py-3 font-mono text-xs font-medium">{n.lead_number || "Test"}</td>
-                      <td className="px-4 py-3">
-                        <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
-                          {n.channel}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3">
+
+            {testResult && (
+              <p className="mb-3 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                {testResult}
+              </p>
+            )}
+
+            <div className="max-h-[540px] space-y-3 overflow-y-auto pr-1">
+              {stats.recentNotifications.map((n, idx) => (
+                <div
+                  key={n.id}
+                  className={`flex items-start justify-between gap-3 rounded-xl border p-4 transition ${
+                    idx === 0
+                      ? "border-[#D8CCFF] bg-[#F8F6FF] dark:border-violet-800/60 dark:bg-violet-950/20"
+                      : "border-[#E9E2F5] bg-white dark:border-zinc-800 dark:bg-zinc-900"
+                  }`}
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E9E2F5] bg-white text-xs font-bold text-[#6D28D9] shadow-sm dark:border-zinc-700 dark:bg-zinc-800 dark:text-violet-300">
+                      {(n.channel || "LD").slice(0, 2).toUpperCase()}
+                    </div>
+                    <div>
+                      <div className="text-xs font-semibold text-[#6D28D9] dark:text-violet-400">
+                        {n.channel === "telegram" ? "Telegram Notification" : "Lead Notification"}
+                      </div>
+                      <p className="mt-0.5 text-sm font-medium text-[#252044] dark:text-zinc-100">
+                        {n.lead_number ? `Lead ${n.lead_number}` : "Test Alert"} —{" "}
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                          className={
                             n.status === "SENT"
-                              ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                              ? "text-emerald-600 dark:text-emerald-400"
                               : n.status === "SKIPPED"
-                                ? "bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300"
-                                : "bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
-                          }`}
+                                ? "text-amber-600 dark:text-amber-400"
+                                : "text-rose-600 dark:text-rose-400"
+                          }
                         >
                           {n.status}
                         </span>
-                      </td>
-                      <td className="px-4 py-3">{n.attempts}</td>
-                      <td className="px-4 py-3 text-xs text-rose-500">{n.error_message || "-"}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                      </p>
+                      {n.error_message && (
+                        <p className="mt-1 text-xs text-rose-500">{n.error_message}</p>
+                      )}
+                      <p className="mt-1 text-xs text-[#77738F] dark:text-zinc-400">
+                        Attempts: {n.attempts}
+                      </p>
+                    </div>
+                  </div>
+                  {idx === 0 && (
+                    <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#6D28D9]" />
+                  )}
+                </div>
+              ))}
+              {stats.recentNotifications.length === 0 && (
+                <p className="py-8 text-center text-sm text-[#77738F] dark:text-zinc-400">
+                  No notifications yet.
+                </p>
+              )}
             </div>
           </div>
         )}
