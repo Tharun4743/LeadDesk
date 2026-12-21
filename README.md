@@ -97,10 +97,20 @@ At 50,000 leads per day (~0.6 writes/sec average, much higher in bursts), databa
 - **Reviewed, configured & verified:** Neon PostgreSQL database setup, round-robin assignment seeding, direct tracking bug fix (`setStep("view")`), `npm test` (14/14 passing), `npm run build` (0 errors, 78/78 pages), and live Remote Chrome QA verification.
 
 ## Documentation
-- `OPERATIONS.md` — Non-developer operations and recovery guide
-- `BUG_HUNT.md` — Security bug hunt and fixed login implementation
-- `AUTOMATION.md` — X2 automation proposal and Mermaid flowchart
-- `TESTING.md` — Automated and live test results
-- `ARCHITECTURE.md` — System architecture and stack overview
-- `SECURITY.md` — Security controls and hardening details
-- `docs/qa/` — Full QA route inventory, role reports, bug tracker, and final QA report
+- [OPERATIONS.md](./OPERATIONS.md) — Non-developer operations and recovery guide
+- [BUG_HUNT.md](./BUG_HUNT.md) — Security bug hunt and fixed login implementation
+- [AUTOMATION.md](./AUTOMATION.md) — X2 automation proposal and Mermaid flowchart
+- [TESTING.md](./TESTING.md) — Automated and live test results
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — System architecture and stack overview
+- [SECURITY.md](./SECURITY.md) — Security controls and hardening details
+- [docs/qa/](./docs/qa/) — QA reports:
+  - [QA_MASTER_PLAN.md](./docs/qa/QA_MASTER_PLAN.md)
+  - [QA_ROUTE_INVENTORY.md](./docs/qa/QA_ROUTE_INVENTORY.md)
+  - [ADMIN_QA.md](./docs/qa/ADMIN_QA.md)
+  - [EMPLOYEE_QA.md](./docs/qa/EMPLOYEE_QA.md)
+  - [CUSTOMER_QA.md](./docs/qa/CUSTOMER_QA.md)
+  - [CUSTOMER_TRACKING_QA.md](./docs/qa/CUSTOMER_TRACKING_QA.md)
+  - [UI_UX_AUDIT.md](./docs/qa/UI_UX_AUDIT.md)
+  - [RESPONSIVE_AUDIT.md](./docs/qa/RESPONSIVE_AUDIT.md)
+  - [BUG_TRACKER.md](./docs/qa/BUG_TRACKER.md)
+  - [FINAL_QA_REPORT.md](./docs/qa/FINAL_QA_REPORT.md)
