@@ -810,6 +810,20 @@ export default function AdminDashboardPage() {
           <div className="space-y-4">
             <h1 className="text-2xl font-bold">Settings</h1>
             <div className="rounded-xl border border-zinc-200 bg-white p-6 text-sm dark:border-zinc-800 dark:bg-zinc-900">
+              <h2 className="mb-1 text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                Profile &amp; Account Settings
+              </h2>
+              <p className="mb-4 text-zinc-600 dark:text-zinc-400">
+                Manage your personal profile, password, active sessions, and Telegram notifications.
+              </p>
+              <Link
+                href="/profile"
+                className="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700"
+              >
+                Open Profile &amp; Account Settings
+              </Link>
+            </div>
+            <div className="rounded-xl border border-zinc-200 bg-white p-6 text-sm dark:border-zinc-800 dark:bg-zinc-900">
               <p className="text-zinc-600 dark:text-zinc-400">
                 Environment secrets (`DATABASE_URL`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`,
                 `ADMIN_SESSION_SECRET`, `CRON_SECRET`) are configured securely on the server.
