@@ -32,6 +32,7 @@ import {
   Send,
   PanelLeftClose,
   PanelLeftOpen,
+  Download,
 } from "lucide-react";
 import {
   LEAD_PRIORITIES,
@@ -541,7 +542,7 @@ export default function AdminDashboardPage() {
                   onChange={(e) => {
                     setQ(e.target.value);
                     setPage(1);
-                    if (tab !== "leads") setTab("leads");
+                    setTab("leads");
                   }}
                   placeholder="Search leads, emails, or phone..."
                   className="ld-input pl-10 pr-4 shadow-sm"
@@ -553,11 +554,7 @@ export default function AdminDashboardPage() {
                   onClick={() => setTab("notifications")}
                   aria-label="Notifications"
                   title="Notifications"
-                  className={`rounded-xl border border-[#E8E3F5] bg-white p-2 shadow-sm transition dark:border-zinc-800 dark:bg-zinc-900 ${
-                    tab === "notifications"
-                      ? "text-[#6D28D9] dark:text-violet-400"
-                      : "text-[#77758F] hover:text-[#171638] dark:text-zinc-300"
-                  }`}
+                  className="rounded-xl border border-[#E8E3F5] bg-white p-2 text-[#77758F] shadow-sm transition hover:text-[#171638] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
                 >
                   <Bell className="h-4 w-4" />
                 </button>
@@ -975,10 +972,44 @@ export default function AdminDashboardPage() {
         {/* Analytics */}
         {tab === "analytics" && stats && (
           <div className="space-y-6">
-            <h1 className="ld-page-title flex items-center gap-2.5">
-              <ChartNoAxesCombined className="h-6 w-6 text-cyan-500 dark:text-cyan-400" />
-              Analytics &amp; Reports
-            </h1>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h1 className="ld-page-title flex items-center gap-2.5">
+                <ChartNoAxesCombined className="h-6 w-6 text-cyan-500 dark:text-cyan-400" />
+                Analytics &amp; Reports
+              </h1>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const rows = [
+                      ["Category", "Item", "Count"],
+                      ...stats.charts.byStatus.map((r) => ["Status", r.status, String(r.count)]),
+                      ...stats.charts.serviceDistribution.map((r) => ["Service", r.service, String(r.count)]),
+                      ...stats.charts.sourceDistribution.map((r) => ["Source", r.source, String(r.count)]),
+                      ...stats.charts.dailyTrends.map((r) => ["Daily Trend", r.day, String(r.count)]),
+                    ];
+                    const csv = rows.map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(",")).join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = "leaddesk-analytics-report.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                  }}
+                  className="ld-btn-secondary text-xs"
+                >
+                  <Download className="h-3.5 w-3.5" /> Export Excel CSV
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="ld-btn-primary text-xs"
+                >
+                  Print / Save Visual Report
+                </button>
+              </div>
+            </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="rounded-xl border border-zinc-200 border-l-4 border-l-indigo-500 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
                 <div className="text-xs font-medium uppercase text-zinc-500">Total Leads</div>
