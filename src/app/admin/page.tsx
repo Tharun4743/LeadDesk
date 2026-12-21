@@ -584,7 +584,7 @@ export default function AdminDashboardPage() {
                     {leads.slice(0, 5).map((l) => (
                       <div
                         key={l.id}
-                        onClick={() => openLeadDetail(l.id)}
+                        onClick={() => openLead(l.id)}
                         className="flex cursor-pointer items-center justify-between py-2.5 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800/40"
                       >
                         <div>
