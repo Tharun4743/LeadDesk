@@ -24,7 +24,7 @@ function parseCsvLines(csvText: string): Array<Record<string, string>> {
 }
 
 export async function POST(request: Request) {
-  const auth = await requireAuth(["super_admin", "admin"]);
+  const auth = await requireAuth(["admin"]);
   if (!auth.ok) return auth.response;
 
   let body: { csv?: string };

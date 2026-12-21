@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { requireAuth } from "@/lib/adminGuard";
 
 export async function GET() {
-  const auth = await requireAuth(["super_admin", "admin"]);
+  const auth = await requireAuth(["admin"]);
   if (!auth.ok) return auth.response;
 
   return NextResponse.json({

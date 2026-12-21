@@ -5,7 +5,7 @@ import { hashPassword } from "@/lib/auth";
 import { USER_ROLES } from "@/lib/constants";
 
 export async function GET() {
-  const auth = await requireAuth(["super_admin", "admin", "sales_executive"]);
+  const auth = await requireAuth(["admin", "sales_executive"]);
   if (!auth.ok) return auth.response;
 
   try {
@@ -23,7 +23,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const auth = await requireAuth(["super_admin", "admin"]);
+  const auth = await requireAuth(["admin"]);
   if (!auth.ok) return auth.response;
 
   let body: { name?: string; email?: string; password?: string; role?: string };
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
   if (!(USER_ROLES as readonly string[]).includes(role)) {
     return NextResponse.json({ ok: false, error: "Invalid role" }, { status: 400 });
   }
-  if (role === "super_admin" && auth.user.role !== "super_admin") {
+  if (role === "admin" && auth.user.role !== "super_admin") {
     return NextResponse.json(
       { ok: false, error: "Only Super Admin can create another Super Admin" },
       { status: 403 }

@@ -6,7 +6,7 @@ import { getClientIp, recordAuditLog } from "@/lib/audit";
 type RouteContext = { params: Promise<{ id: string }> };
 
 export async function POST(request: Request, context: RouteContext) {
-  const auth = await requireAuth(["super_admin", "admin"]);
+  const auth = await requireAuth(["admin"]);
   if (!auth.ok) return auth.response;
 
   const { id: primaryId } = await context.params;

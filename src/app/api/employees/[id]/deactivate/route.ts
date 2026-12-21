@@ -6,7 +6,7 @@ import { getClientIp, recordAuditLog } from "@/lib/audit";
 type RouteContext = { params: Promise<{ id: string }> };
 
 export async function POST(request: Request, context: RouteContext) {
-  const auth = await requireAuth(["super_admin", "admin"]);
+  const auth = await requireAuth(["admin"]);
   if (!auth.ok) return auth.response;
 
   const { id } = await context.params;
@@ -18,7 +18,7 @@ export async function POST(request: Request, context: RouteContext) {
     }
     const target = targetRows[0] as { id: string; role: string; is_active: boolean };
 
-    if (target.role === "super_admin") {
+    if (target.role === "admin") {
       if (auth.user.role !== "super_admin") {
         return NextResponse.json({ ok: false, error: "Admin cannot deactivate Super Admin" }, { status: 403 });
       }

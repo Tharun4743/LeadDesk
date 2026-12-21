@@ -5,7 +5,7 @@ import { requireAuth } from "@/lib/adminGuard";
 import { hashToken } from "@/lib/auth";
 
 export async function POST() {
-  const auth = await requireAuth(["super_admin", "admin", "sales_manager", "sales_executive"]);
+  const auth = await requireAuth(["admin", "sales_manager", "sales_executive"]);
   if (!auth.ok) return auth.response;
 
   try {

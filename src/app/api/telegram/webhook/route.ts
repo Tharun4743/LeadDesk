@@ -27,7 +27,7 @@ function buildRoleMenu(role: string) {
       { text: "Follow-ups", callback_data: "menu:followups" },
     ],
   ];
-  if (["super_admin", "admin", "sales_manager"].includes(role)) {
+  if (["admin", "sales_manager"].includes(role)) {
     rows.push([{ text: "Reports", callback_data: "menu:reports" }]);
   }
   rows.push([{ text: "Settings", callback_data: "menu:settings" }]);

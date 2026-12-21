@@ -8,12 +8,12 @@ describe("auth session tokens", () => {
       userId: "user-123",
       email: "admin@leaddesk.local",
       name: "Admin",
-      role: "super_admin",
+      role: "admin",
     });
     const decoded = verifySessionToken(token);
     expect(decoded).not.toBeNull();
     expect(decoded?.userId).toBe("user-123");
-    expect(decoded?.role).toBe("super_admin");
+    expect(decoded?.role).toBe("admin");
   });
 
   it("rejects tampered tokens", () => {
@@ -22,7 +22,7 @@ describe("auth session tokens", () => {
       userId: "user-123",
       email: "admin@leaddesk.local",
       name: "Admin",
-      role: "super_admin",
+      role: "admin",
     });
     const tampered = token.slice(0, -4) + "XXXX";
     expect(verifySessionToken(tampered)).toBeNull();

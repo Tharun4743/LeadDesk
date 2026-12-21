@@ -3,7 +3,7 @@ import { getSql } from "@/lib/neon";
 import { requireAuth } from "@/lib/adminGuard";
 
 export async function GET() {
-  const auth = await requireAuth(["super_admin", "admin", "sales_manager", "sales_executive"]);
+  const auth = await requireAuth(["admin", "sales_manager", "sales_executive"]);
   if (!auth.ok) return auth.response;
 
   try {
@@ -27,7 +27,7 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
-  const auth = await requireAuth(["super_admin", "admin", "sales_manager", "sales_executive"]);
+  const auth = await requireAuth(["admin", "sales_manager", "sales_executive"]);
   if (!auth.ok) return auth.response;
 
   let body: Record<string, unknown>;

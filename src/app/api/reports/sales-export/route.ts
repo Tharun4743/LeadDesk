@@ -5,7 +5,7 @@ import { escapeCsvSafe } from "@/lib/csv";
 import { getClientIp, recordAuditLog } from "@/lib/audit";
 
 export async function GET(request: Request) {
-  const auth = await requireAuth(["super_admin", "admin", "sales_manager"]);
+  const auth = await requireAuth(["admin", "sales_manager"]);
   if (!auth.ok) return auth.response;
 
   try {

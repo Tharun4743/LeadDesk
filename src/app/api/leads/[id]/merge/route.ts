@@ -10,7 +10,7 @@ type RouteContext = { params: Promise<{ id: string }> };
  * Merges `duplicateId` into primary lead `:id`, preserving activities and follow-ups.
  */
 export async function POST(request: Request, context: RouteContext) {
-  const auth = await requireAuth(["super_admin", "admin"]);
+  const auth = await requireAuth(["admin"]);
   if (!auth.ok) return auth.response;
 
   const { id: primaryId } = await context.params;

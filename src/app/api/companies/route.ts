@@ -4,7 +4,7 @@ import { requireAuth } from "@/lib/adminGuard";
 import { getClientIp, recordAuditLog } from "@/lib/audit";
 
 export async function GET(request: Request) {
-  const auth = await requireAuth(["super_admin", "admin", "sales_executive"]);
+  const auth = await requireAuth(["admin", "sales_executive"]);
   if (!auth.ok) return auth.response;
 
   const { searchParams } = new URL(request.url);
@@ -36,7 +36,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const auth = await requireAuth(["super_admin", "admin", "sales_executive"]);
+  const auth = await requireAuth(["admin", "sales_executive"]);
   if (!auth.ok) return auth.response;
 
   let body: Record<string, unknown>;

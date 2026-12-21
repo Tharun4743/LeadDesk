@@ -3,7 +3,7 @@ import { getSql } from "@/lib/neon";
 import { requireAuth } from "@/lib/adminGuard";
 
 export async function GET(request: Request) {
-  const auth = await requireAuth(["super_admin", "admin", "sales_manager"]);
+  const auth = await requireAuth(["admin", "sales_manager"]);
   if (!auth.ok) return auth.response;
 
   const { searchParams } = new URL(request.url);

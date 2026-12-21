@@ -3,7 +3,7 @@ import { requireAuth } from "@/lib/adminGuard";
 import { sendTestTelegramNotification } from "@/lib/telegram";
 
 export async function GET() {
-  const auth = await requireAuth(["super_admin", "admin"]);
+  const auth = await requireAuth(["admin"]);
   if (!auth.ok) return auth.response;
 
   const result = await sendTestTelegramNotification();

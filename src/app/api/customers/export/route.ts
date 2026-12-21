@@ -11,7 +11,7 @@ function escapeCsv(val: unknown): string {
 }
 
 export async function GET() {
-  const auth = await requireAuth(["super_admin", "admin", "sales_executive"]);
+  const auth = await requireAuth(["admin", "sales_executive"]);
   if (!auth.ok) return auth.response;
 
   const isSalesExec = auth.user.role === "sales_executive";

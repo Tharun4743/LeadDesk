@@ -5,7 +5,7 @@ import { sendBrevoEmail } from "@/lib/brevo";
 import { renderEmailTemplate } from "@/lib/templates";
 
 export async function POST(request: Request) {
-  const auth = await requireAuth(["super_admin", "admin", "sales_manager", "sales_executive"]);
+  const auth = await requireAuth(["admin", "sales_manager", "sales_executive"]);
   if (!auth.ok) return auth.response;
 
   let body: {

@@ -5,7 +5,7 @@ import { validateEnquiryInput } from "@/lib/validation";
 import { getClientIp, recordAuditLog } from "@/lib/audit";
 
 export async function POST(request: Request) {
-  const auth = await requireAuth(["super_admin", "admin"]);
+  const auth = await requireAuth(["admin"]);
   if (!auth.ok) return auth.response;
 
   let body: { rows?: Array<Record<string, unknown>> };
