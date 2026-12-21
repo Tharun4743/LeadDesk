@@ -14,7 +14,7 @@ export type LeadStatus = (typeof LEAD_STATUSES)[number];
 export const LEAD_PRIORITIES = ["LOW", "MEDIUM", "HIGH", "URGENT"] as const;
 export type LeadPriority = (typeof LEAD_PRIORITIES)[number];
 
-export const USER_ROLES = ["super_admin", "admin", "sales_manager", "sales_executive"] as const;
+export const USER_ROLES = ["admin", "sales_manager", "sales_executive"] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 
 export const ENQUIRY_SOURCES = [
