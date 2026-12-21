@@ -3,12 +3,7 @@ import { validateEnquiryInput } from "@/lib/validation";
 import { checkRateLimitPersistent } from "@/lib/rateLimit";
 import { submitEnquiry } from "@/lib/leadService";
 import { HONEYPOT_FIELD } from "@/lib/constants";
-
-function clientIp(request: Request): string {
-  const fwd = request.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim();
-  return request.headers.get("x-real-ip") ?? "unknown";
-}
+import { getClientIp } from "@/lib/audit";
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -32,7 +27,7 @@ export async function POST(request: Request) {
   }
 
   // 2. Persistent rate limit (5 per IP per hour)
-  const limit = await checkRateLimitPersistent(clientIp(request));
+  const limit = await checkRateLimitPersistent(getClientIp(request));
   if (!limit.allowed) {
     return NextResponse.json(
       {

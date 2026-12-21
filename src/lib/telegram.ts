@@ -206,7 +206,7 @@ export async function notifyTelegramEvent(params: {
           LEFT JOIN notification_preferences np ON u.id = np.user_id
           WHERE tal.status = 'active'
             AND u.is_active = TRUE
-            AND u.role = ANY(${params.roles ?? ["super_admin", "admin"]})
+            AND u.role = ANY(${params.roles ?? ["admin"]})
             AND COALESCE(np.telegram_enabled, TRUE) = TRUE
         `;
 

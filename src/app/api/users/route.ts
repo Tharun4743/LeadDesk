@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
 import { requireAuth } from "@/lib/adminGuard";
-import { hashPassword } from "@/lib/auth";
+import { hashPassword, validatePasswordStrength } from "@/lib/auth";
 import { USER_ROLES } from "@/lib/constants";
+import { getClientIp, recordAuditLog } from "@/lib/audit";
+import { getSecuritySettings } from "@/lib/securitySettings";
 
 export async function GET() {
-  const auth = await requireAuth(["admin", "sales_executive"]);
+  const auth = await requireAuth(["admin", "sales_manager"]);
   if (!auth.ok) return auth.response;
 
   try {
@@ -33,25 +35,24 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Invalid JSON body" }, { status: 400 });
   }
 
-  const name = (body.name || "").trim();
+  const name = (body.name || "").trim().slice(0, 120);
   const email = (body.email || "").trim().toLowerCase();
   const password = body.password || "";
   const role = body.role || "sales_executive";
 
-  if (name.length < 2 || !email.includes("@") || password.length < 8) {
+  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json(
-      { ok: false, error: "Valid name, email, and password (min 8 chars) required" },
+      { ok: false, error: "Valid name and email are required" },
       { status: 400 }
     );
   }
+  const secSettings = await getSecuritySettings();
+  const strengthErr = validatePasswordStrength(password, secSettings.min_password_length);
+  if (strengthErr) {
+    return NextResponse.json({ ok: false, error: strengthErr }, { status: 400 });
+  }
   if (!(USER_ROLES as readonly string[]).includes(role)) {
     return NextResponse.json({ ok: false, error: "Invalid role" }, { status: 400 });
-  }
-  if (role === "admin" && auth.user.role !== "admin") {
-    return NextResponse.json(
-      { ok: false, error: "Only Super Admin can create another Super Admin" },
-      { status: 403 }
-    );
   }
 
   try {
@@ -62,6 +63,16 @@ export async function POST(request: Request) {
       VALUES (${name}, ${email}, ${passwordHash}, ${role})
       RETURNING id, name, email, role, is_active, created_at
     `;
+
+    await recordAuditLog({
+      userId: auth.user.userId,
+      action: "USER_CREATED",
+      entityType: "user",
+      entityId: String(inserted[0].id),
+      metadata: { email, role },
+      ipAddress: getClientIp(request),
+    });
+
     return NextResponse.json({ ok: true, user: inserted[0] }, { status: 201 });
   } catch (err) {
     console.error("[api/users] POST failed:", err);

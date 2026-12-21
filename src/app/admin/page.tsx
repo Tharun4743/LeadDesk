@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LeadDeskLogo } from "@/components/LeadDeskLogo";
 import { ProfileSettingsPanel } from "@/components/ProfileSettingsPanel";
+import { escapeCsvSafe } from "@/lib/csv";
 import {
   LayoutDashboard,
   Users,
@@ -382,7 +383,7 @@ export default function AdminDashboardPage() {
           id: "users",
           label: "Users & Roles",
           icon: <ShieldCheck className="h-4 w-4 shrink-0 text-fuchsia-500 dark:text-fuchsia-400" />,
-          roles: ["super_admin", "admin"],
+          roles: ["admin"],
         },
       ],
     },
@@ -393,7 +394,7 @@ export default function AdminDashboardPage() {
           id: "settings",
           label: "Settings",
           icon: <Settings className="h-4 w-4 shrink-0" />,
-          roles: ["super_admin", "admin"],
+          roles: ["admin"],
         },
       ],
     },
@@ -999,7 +1000,7 @@ export default function AdminDashboardPage() {
                       ...stats.charts.sourceDistribution.map((r) => ["Source", r.source, String(r.count)]),
                       ...stats.charts.dailyTrends.map((r) => ["Daily Trend", r.day, String(r.count)]),
                     ];
-                    const csv = rows.map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(",")).join("\n");
+                    const csv = rows.map((r) => r.map(escapeCsvSafe).join(",")).join("\n");
                     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement("a");

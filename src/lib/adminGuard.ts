@@ -32,11 +32,15 @@ export async function requireAuth(allowedRoles?: UserRole[]): Promise<AuthResult
       const sql = getSql();
       const sidHash = hashToken(user.sid);
       const rows = await sql`
-        SELECT id FROM sessions
-        WHERE session_identifier_hash = ${sidHash}
-          AND user_id = ${user.userId}
-          AND revoked_at IS NULL
-          AND expires_at > NOW()
+        SELECT s.id
+        FROM sessions s
+        JOIN users u ON s.user_id = u.id
+        WHERE s.session_identifier_hash = ${sidHash}
+          AND s.user_id = ${user.userId}
+          AND s.revoked_at IS NULL
+          AND s.expires_at > NOW()
+          AND u.is_active = TRUE
+          AND u.account_status = 'active'
         LIMIT 1
       `;
       if (rows.length === 0) {

@@ -1,46 +1,69 @@
 import { NextResponse } from "next/server";
 import { getSql } from "@/lib/neon";
-import { hashPassword } from "@/lib/auth";
+import { hashPassword, validatePasswordStrength } from "@/lib/auth";
+import { checkRateLimitPersistent } from "@/lib/rateLimit";
+import { getClientIp, recordAuditLog } from "@/lib/audit";
+import { getSecuritySettings } from "@/lib/securitySettings";
 
 /**
  * POST /api/auth/setup
- * Bootstraps the first super_admin user ONLY when the users table is empty.
+ * Bootstraps the first admin user ONLY when the users table is empty.
  */
 export async function POST(request: Request) {
-  let body: { name?: string; email?: string; password?: string } = {};
+  const ip = getClientIp(request);
+  const limit = await checkRateLimitPersistent(`setup:${ip}`, 5);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many setup attempts. Please try again later." },
+      { status: 429 }
+    );
+  }
+
+  let body: { name?: string; email?: string; password?: string };
   try {
     body = await request.json();
   } catch {
-    // Allow empty body if env vars are set
+    return NextResponse.json({ ok: false, error: "Invalid JSON body" }, { status: 400 });
   }
 
-  const name = (body.name || "Super Admin").trim();
-  const email = (body.email || process.env.ADMIN_EMAIL || "").trim().toLowerCase();
-  const password = body.password || process.env.ADMIN_PASSWORD || "";
+  const name = (body.name || "Admin").trim().slice(0, 120);
+  const email = (body.email || "").trim().toLowerCase();
+  const password = body.password || "";
 
-  if (!email || password.length < 8) {
-    return NextResponse.json(
-      { ok: false, error: "Valid email and password (min 8 chars) required" },
-      { status: 400 }
-    );
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json({ ok: false, error: "Valid email is required" }, { status: 400 });
+  }
+
+  const secSettings = await getSecuritySettings();
+  const strengthErr = validatePasswordStrength(password, secSettings.min_password_length);
+  if (strengthErr) {
+    return NextResponse.json({ ok: false, error: strengthErr }, { status: 400 });
   }
 
   try {
     const sql = getSql();
-    const existing = await sql`SELECT COUNT(*)::int AS count FROM users`;
-    if ((existing[0]?.count ?? 0) > 0) {
+    const passwordHash = await hashPassword(password);
+    const inserted = await sql`
+      INSERT INTO users (name, email, password_hash, role)
+      SELECT ${name}, ${email}, ${passwordHash}, 'admin'
+      WHERE NOT EXISTS (SELECT 1 FROM users)
+      RETURNING id, name, email, role, created_at
+    `;
+
+    if (inserted.length === 0) {
       return NextResponse.json(
         { ok: false, error: "Setup already completed" },
         { status: 409 }
       );
     }
 
-    const passwordHash = await hashPassword(password);
-    const inserted = await sql`
-      INSERT INTO users (name, email, password_hash, role)
-      VALUES (${name}, ${email}, ${passwordHash}, 'super_admin')
-      RETURNING id, name, email, role, created_at
-    `;
+    await recordAuditLog({
+      userId: String(inserted[0].id),
+      action: "ADMIN_BOOTSTRAPPED",
+      entityType: "user",
+      entityId: String(inserted[0].id),
+      ipAddress: ip,
+    });
 
     return NextResponse.json({ ok: true, user: inserted[0] }, { status: 201 });
   } catch (err) {

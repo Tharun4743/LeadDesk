@@ -62,13 +62,6 @@ export async function POST(request: Request) {
       account_status: string;
     };
 
-    if (!user.is_active || user.account_status !== "active") {
-      return NextResponse.json(
-        { ok: false, error: "Account is disabled. Contact a Super Admin." },
-        { status: 403 }
-      );
-    }
-
     const valid = await verifyPassword(password, user.password_hash);
     if (!valid) {
       await recordAuditLog({
@@ -81,6 +74,13 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { ok: false, error: "Invalid email or password" },
         { status: 401 }
+      );
+    }
+
+    if (!user.is_active || user.account_status !== "active") {
+      return NextResponse.json(
+        { ok: false, error: "Account is disabled. Contact an administrator." },
+        { status: 403 }
       );
     }
 

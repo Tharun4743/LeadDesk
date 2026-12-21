@@ -1,11 +1,11 @@
 -- LeadDesk Neon PostgreSQL Schema (Phase 1: Foundation & Auth)
--- Run this in your Neon SQL Editor.
+-- Run this in your Neon SQL Editor, then apply db/migrations/003 through 013 in order.
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 CREATE SEQUENCE IF NOT EXISTS lead_number_seq START 1;
 
--- 1. Users (RBAC: super_admin, admin, sales_executive)
+-- 1. Users (RBAC: admin, sales_manager, sales_executive)
 CREATE TABLE IF NOT EXISTS users (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name VARCHAR(120) NOT NULL,
@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS users (
   email VARCHAR(255) NOT NULL UNIQUE,
   password_hash TEXT NOT NULL,
   role VARCHAR(32) NOT NULL DEFAULT 'sales_executive'
-    CHECK (role IN ('super_admin', 'admin', 'sales_executive')),
+    CHECK (role IN ('admin', 'sales_manager', 'sales_executive')),
   account_status VARCHAR(24) NOT NULL DEFAULT 'active'
     CHECK (account_status IN ('active', 'suspended', 'disabled')),
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
