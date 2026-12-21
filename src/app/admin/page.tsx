@@ -873,47 +873,84 @@ export default function AdminDashboardPage() {
             </h1>
             <div className="grid gap-6 md:grid-cols-2">
               <div className="rounded-xl border border-zinc-200 border-t-2 border-t-indigo-500 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-                <h2 className="mb-3 font-semibold text-indigo-600 dark:text-indigo-400">Leads by Status</h2>
-                <div className="space-y-2">
-                  {stats.charts.byStatus.map((row) => (
-                    <div key={row.status} className="flex items-center justify-between text-sm">
-                      <span>{row.status}</span>
-                      <span className="font-mono font-semibold">{row.count}</span>
-                    </div>
-                  ))}
+                <h2 className="mb-4 font-semibold text-indigo-600 dark:text-indigo-400">Leads by Status</h2>
+                <div className="space-y-3">
+                  {stats.charts.byStatus.map((row) => {
+                    const max = Math.max(1, ...stats.charts.byStatus.map((r) => Number(r.count)));
+                    const pct = Math.round((Number(row.count) / max) * 100);
+                    return (
+                      <div key={row.status} className="space-y-1 text-sm">
+                        <div className="flex items-center justify-between">
+                          <span>{row.status}</span>
+                          <span className="font-mono font-semibold">{row.count}</span>
+                        </div>
+                        <div className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+                          <div className="h-full rounded-full bg-indigo-500 transition-all" style={{ width: `${pct}%` }} />
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
               <div className="rounded-xl border border-zinc-200 border-t-2 border-t-emerald-500 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-                <h2 className="mb-3 font-semibold text-emerald-600 dark:text-emerald-400">Service Demand</h2>
-                <div className="space-y-2">
-                  {stats.charts.serviceDistribution.map((row) => (
-                    <div key={row.service} className="flex items-center justify-between text-sm">
-                      <span>{row.service}</span>
-                      <span className="font-mono font-semibold">{row.count}</span>
-                    </div>
-                  ))}
+                <h2 className="mb-4 font-semibold text-emerald-600 dark:text-emerald-400">Service Demand</h2>
+                <div className="space-y-3">
+                  {stats.charts.serviceDistribution.map((row) => {
+                    const max = Math.max(1, ...stats.charts.serviceDistribution.map((r) => Number(r.count)));
+                    const pct = Math.round((Number(row.count) / max) * 100);
+                    return (
+                      <div key={row.service} className="space-y-1 text-sm">
+                        <div className="flex items-center justify-between">
+                          <span>{row.service}</span>
+                          <span className="font-mono font-semibold">{row.count}</span>
+                        </div>
+                        <div className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+                          <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${pct}%` }} />
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
               <div className="rounded-xl border border-zinc-200 border-t-2 border-t-amber-500 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-                <h2 className="mb-3 font-semibold text-amber-600 dark:text-amber-400">Enquiry Sources</h2>
-                <div className="space-y-2">
-                  {stats.charts.sourceDistribution.map((row) => (
-                    <div key={row.source} className="flex items-center justify-between text-sm">
-                      <span>{row.source}</span>
-                      <span className="font-mono font-semibold">{row.count}</span>
-                    </div>
-                  ))}
+                <h2 className="mb-4 font-semibold text-amber-600 dark:text-amber-400">Enquiry Sources</h2>
+                <div className="space-y-3">
+                  {stats.charts.sourceDistribution.map((row) => {
+                    const max = Math.max(1, ...stats.charts.sourceDistribution.map((r) => Number(r.count)));
+                    const pct = Math.round((Number(row.count) / max) * 100);
+                    return (
+                      <div key={row.source} className="space-y-1 text-sm">
+                        <div className="flex items-center justify-between">
+                          <span>{row.source}</span>
+                          <span className="font-mono font-semibold">{row.count}</span>
+                        </div>
+                        <div className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+                          <div className="h-full rounded-full bg-amber-500 transition-all" style={{ width: `${pct}%` }} />
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
               <div className="rounded-xl border border-zinc-200 border-t-2 border-t-cyan-500 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-                <h2 className="mb-3 font-semibold text-cyan-600 dark:text-cyan-400">Last 30 Days Trend</h2>
-                <div className="space-y-1 text-sm">
-                  {stats.charts.dailyTrends.map((row) => (
-                    <div key={row.day} className="flex items-center justify-between">
-                      <span className="text-zinc-500">{row.day}</span>
-                      <span className="font-mono font-semibold">{row.count}</span>
-                    </div>
-                  ))}
+                <h2 className="mb-4 font-semibold text-cyan-600 dark:text-cyan-400">Last 30 Days Trend</h2>
+                <div className="flex h-40 items-end gap-3 pt-4">
+                  {stats.charts.dailyTrends.map((row) => {
+                    const max = Math.max(1, ...stats.charts.dailyTrends.map((r) => Number(r.count)));
+                    const pct = Math.max(12, Math.round((Number(row.count) / max) * 100));
+                    return (
+                      <div key={row.day} className="flex flex-1 flex-col items-center gap-1.5">
+                        <span className="font-mono text-xs font-semibold text-cyan-600 dark:text-cyan-400">{row.count}</span>
+                        <div className="flex h-24 w-full items-end justify-center">
+                          <div
+                            className="w-full max-w-[40px] rounded-t-md bg-cyan-500 transition-all"
+                            style={{ height: `${pct}%` }}
+                          />
+                        </div>
+                        <span className="text-[11px] text-zinc-500">{row.day.slice(5)}</span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
