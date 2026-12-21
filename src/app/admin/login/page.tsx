@@ -311,6 +311,41 @@ export default function AdminLoginPage() {
           </form>
         )}
 
+        {(mode === "login" || mode === "signup") && (
+          <div className="mb-5 grid grid-cols-2 rounded-xl bg-zinc-100 p-1 dark:bg-zinc-800">
+            <button
+              type="button"
+              onClick={() => {
+                setError("");
+                setInfo("");
+                setMode("login");
+              }}
+              className={`rounded-lg py-1.5 text-xs font-semibold transition ${
+                mode === "login"
+                  ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-900 dark:text-zinc-100"
+                  : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+              }`}
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setError("");
+                setInfo("");
+                setMode("signup");
+              }}
+              className={`rounded-lg py-1.5 text-xs font-semibold transition ${
+                mode === "signup"
+                  ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-900 dark:text-zinc-100"
+                  : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+              }`}
+            >
+              Sign Up
+            </button>
+          </div>
+        )}
+
         {mode === "login" && (
           <form onSubmit={handleLogin} className="space-y-4">
             <div>

@@ -129,6 +129,14 @@ export default function AdminDashboardPage() {
   }, []);
 
   useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedLeadId(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
     if (typeof window !== "undefined") {
       const p = new URLSearchParams(window.location.search).get("tab") as NavTab | null;
       const valid: NavTab[] = ["overview", "leads", "new", "followups", "calendar", "notifications", "analytics", "users", "settings"];

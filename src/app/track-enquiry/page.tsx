@@ -118,7 +118,20 @@ export default function TrackEnquiryPage() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 items-center justify-center px-4 py-12">
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-12">
+        <div className="mb-6 flex items-center gap-2 text-xs font-medium text-zinc-500">
+          <span className={`rounded-full px-2.5 py-0.5 ${step === "request" ? "bg-indigo-600 text-white" : "bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"}`}>
+            1. Verify
+          </span>
+          <span>→</span>
+          <span className={`rounded-full px-2.5 py-0.5 ${step === "verify" ? "bg-indigo-600 text-white" : "bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"}`}>
+            2. OTP
+          </span>
+          <span>→</span>
+          <span className={`rounded-full px-2.5 py-0.5 ${step === "view" ? "bg-indigo-600 text-white" : "bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"}`}>
+            3. Status
+          </span>
+        </div>
         {step !== "view" && (
           <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <h1 className="text-center text-xl font-bold">Track Your Enquiry</h1>
