@@ -414,7 +414,7 @@ export default function AdminDashboardPage() {
     <div className="flex min-h-screen leaddesk-canvas text-zinc-900 dark:text-zinc-100 dark:text-zinc-100">
       {/* Sidebar */}
       <aside
-        className={`hidden flex-col border-r border-[#E9E2F5] bg-white/85 p-3 text-[#252044] backdrop-blur-md transition-all md:flex dark:border-[#2b2545] dark:bg-[#181528]/95 dark:text-[#f4f2ff] ${
+        className={`hidden flex-col border-r border-[#E9E2F5] bg-white/85 p-3 text-[#252044] backdrop-blur-md transition-all md:flex dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 ${
           sidebarCollapsed ? "w-16" : "w-64"
         }`}
       >
