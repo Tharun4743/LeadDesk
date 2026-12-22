@@ -70,6 +70,12 @@ BREVO_SENDER_NAME=
 NODE_ENV=
 ```
 
+## Telegram Bot Integration
+- **Bot:** [@LeadDesk_Connect_Bot](https://t.me/LeadDesk_Connect_Bot)
+- **Account Linking:** Users can generate a 15-minute one-time deep link from **Profile Settings** (`POST /api/telegram/link-token`) that opens `https://t.me/<TELEGRAM_BOT_USERNAME>?start=<token>`.
+- **Alerts & Follow-ups:** Sends lead notifications and due follow-up reminders via the Telegram Bot API and processes incoming updates through `/api/telegram/webhook`.
+- **Environment Variables:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_BOT_USERNAME` (optional, defaults to `LeadDesk_Connect_Bot`).
+
 ## Testing
 Run the automated suite with:
 ```bash
